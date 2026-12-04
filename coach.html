@@ -454,6 +454,49 @@
   .tabla-cmp th, .tabla-cmp td{ padding:6px 5px; border-bottom:1px solid var(--line); text-align:left; }
   .tabla-cmp input{ width:46px; padding:4px; text-align:center; border:1px solid var(--line); border-radius:4px; background:var(--bg-input); color:var(--text); font-size:12px; }
   .btn-x-cmp{ background:var(--danger); color:#fff; border:none; border-radius:4px; padding:4px 7px; font-size:11px; cursor:pointer; }
+
+  /* ===== Editor de ejercicios: lista plana del día ===== */
+  .bloque-titulo-fijo{
+    margin:14px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--accent); font-weight:700; border-bottom:2px solid var(--accent-vivid); padding-bottom:3px;
+  }
+  .tarjeta-ej{ padding:10px; }
+  .tarjeta-cab{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .tarjeta-nombre{ flex:1; min-width:0; }
+  .tarjeta-ej .nombre-resumen{ font-size:14.5px; font-weight:700; line-height:1.25; }
+  .tarjeta-ej .datos-resumen{ display:none; }
+  .tarjeta-acc{ display:flex; gap:4px; flex:0 0 auto; }
+  .btn-icono{
+    width:40px; height:40px; border-radius:8px; border:1px solid var(--line);
+    background:var(--bg-card); color:var(--text); font-size:15px; cursor:pointer; padding:0;
+  }
+  .btn-icono:disabled{ opacity:.3; cursor:default; }
+  .btn-icono-borrar{ border-color:var(--danger); color:var(--danger); }
+  .grid-rapida{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px; align-items:end;
+  }
+  .grid-rapida label{ font-size:10.5px; margin:0 0 2px; display:block; color:var(--text-dim); }
+  .grid-rapida input{ width:100%; padding:10px 6px; font-size:16px; text-align:center; box-sizing:border-box; }
+  .btn-guardar-rapido{
+    grid-column:1 / -1; padding:11px; border-radius:8px; font-size:14px; cursor:pointer;
+  }
+  .btn-mas{
+    width:100%; margin-top:8px; background:none; border:none; color:var(--text-dim);
+    font-size:12.5px; padding:6px 0; cursor:pointer; text-align:left;
+  }
+  .tarjeta-ej .detalle-ejercicio{ padding:6px 0 0; border-top:1px dashed var(--line); }
+  .btn-agregar-dia{
+    width:100%; margin-top:16px; padding:14px; border-radius:10px; border:2px dashed var(--accent);
+    background:none; color:var(--accent); font-size:15px; font-weight:700; cursor:pointer;
+  }
+  .panel-agregar-dia{ margin-top:10px; }
+  .paso-agregar{ font-size:12px; font-weight:700; color:var(--text-dim); margin:10px 0 6px; }
+  .chips-bloque{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip-bloque{
+    padding:10px 12px; border-radius:20px; border:1px solid var(--line); background:var(--bg-input);
+    color:var(--text); font-size:13px; cursor:pointer;
+  }
+  .chip-bloque.activo{ background:var(--accent-vivid); border-color:var(--accent-vivid); font-weight:700; }
 </style>
 </head>
 <body>
@@ -1957,6 +2000,18 @@
     }
   }
 
+  function toggleAgregarDia(alumnoId, dia){
+    const panel = document.getElementById(`agregar-dia-panel-${alumnoId}-${dia}`);
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+  }
+
+  function elegirBloqueAgregar(alumnoId, dia, idx){
+    document.querySelectorAll(`[id^="agregar-bloque-${alumnoId}-${dia}-"]`).forEach(d => d.style.display = "none");
+    document.querySelectorAll(`[id^="chip-bloque-${alumnoId}-${dia}-"]`).forEach(b => b.classList.remove("activo"));
+    document.getElementById(`agregar-bloque-${alumnoId}-${dia}-${idx}`).style.display = "block";
+    document.getElementById(`chip-bloque-${alumnoId}-${dia}-${idx}`).classList.add("activo");
+  }
+
   async function cargarEjerciciosRutina(alumnoId, diaAMantener){
     const panel = document.getElementById("ejercicios-" + alumnoId);
     const rutina = rutinaPorAlumnoGlobal[alumnoId];
@@ -2017,7 +2072,7 @@
 
     let html = tabsHtml;
     ordenDias.forEach((dia, i) => {
-      html += `<div class="dia-editor" id="dia-contenido-${alumnoId}-${dia}" style="${dia===diaActivo ? "" : "display:none;"}"><h3>${nombresDias[dia] || ("Dia " + dia)}</h3>`;
+      html += `<div class="dia-editor" id="dia-contenido-${alumnoId}-${dia}" style="${dia===diaActivo ? "" : "display:none;"}"><h3>${nombresDias[dia] || ("Dia " + dia)} · ${dias[dia].length} ejercicios</h3>`;
 
       const bloques = {};
       dias[dia].forEach(e => {
@@ -2029,33 +2084,36 @@
       const ordenBloques = [...ORDEN_BLOQUES_EDITOR];
       Object.keys(bloques).forEach(b => { if(!ordenBloques.includes(b)) ordenBloques.push(b); });
 
-      html += `<div class="bloques-label">Bloques</div>`;
-
+      // Lista plana del día: título de bloque fijo + tarjetas de ejercicios
       ordenBloques.forEach(bloque => {
-        const idAcc = `acc-${alumnoId}-${dia}-${bloque.replace(/\s+/g,"_")}`;
-        const cantidadEnBloque = (bloques[bloque] || []).length;
-        const abierto = estaBloqueAbierto(alumnoId, dia, bloque);
-        html += `
-          <div class="bloque-acordeon">
-            <div class="bloque-acordeon-header" onclick="toggleBloqueAcordeon('${idAcc}', '${alumnoId}', ${dia}, '${escJs(bloque)}')">
-              <span>${bloque}${cantidadEnBloque ? ` (${cantidadEnBloque})` : ""}</span>
-              <span class="flecha-resumen" id="flecha-${idAcc}">${abierto ? "▴" : "▾"}</span>
-            </div>
-            <div class="bloque-acordeon-body" id="cuerpo-${idAcc}" style="display:${abierto ? "block" : "none"};">
-        `;
-        (bloques[bloque] || []).forEach((ej, idxEj, arrEj) => {
-          const resumen = ej.usa_cronometro
-            ? `Cronómetro · ${ej.series ?? "-"} rondas`
-            : `${ej.series ?? "-"}x${ej.reps_min ?? "-"}-${ej.reps_max ?? "-"} · RIR ${ej.rir ?? "-"}`;
+        const lista = bloques[bloque] || [];
+        if(lista.length === 0) return;
+        html += `<div class="bloque-titulo-fijo">${bloque} (${lista.length})</div>`;
+        lista.forEach((ej, idxEj, arrEj) => {
+          const usaCrono = !!ej.usa_cronometro;
+          const idAnt = idxEj > 0 ? arrEj[idxEj-1].id : "";
+          const idSig = idxEj < arrEj.length-1 ? arrEj[idxEj+1].id : "";
           html += `
-            <div class="fila-ejercicio-editor" id="fila-${ej.id}">
-              <div class="resumen-ejercicio" onclick="toggleDetalleEjercicio('${ej.id}')">
-                <div>
-                  <div class="nombre-resumen">${ej.nombre_ejercicio}</div>
-                  <div class="datos-resumen">${resumen}</div>
+            <div class="fila-ejercicio-editor tarjeta-ej" id="fila-${ej.id}">
+              <div class="tarjeta-cab">
+                <div class="tarjeta-nombre">
+                  <div class="nombre-resumen">${ej.nombre_ejercicio}${usaCrono ? " ⏱" : ""}</div>
+                  <div class="datos-resumen"></div>
                 </div>
-                <span class="flecha-resumen" id="flecha-ej-${ej.id}">▾</span>
+                <div class="tarjeta-acc">
+                  <button type="button" class="btn-icono" title="Subir" onclick="moverEjercicio('${ej.id}', '${idAnt}', '${alumnoId}', ${dia})" ${idxEj === 0 ? "disabled" : ""}>▲</button>
+                  <button type="button" class="btn-icono" title="Bajar" onclick="moverEjercicio('${ej.id}', '${idSig}', '${alumnoId}', ${dia})" ${idxEj === arrEj.length-1 ? "disabled" : ""}>▼</button>
+                  <button type="button" class="btn-icono btn-icono-borrar" title="Quitar ejercicio" onclick="borrarFilaEjercicio('${ej.id}','${alumnoId}', ${dia})">🗑</button>
+                </div>
               </div>
+              <div class="grid-rapida">
+                <div><label>${usaCrono ? "Rondas" : "Series"}</label><input type="text" inputmode="decimal" id="campo-series-${ej.id}" value="${ej.series ?? ""}"></div>
+                <div style="${usaCrono ? "display:none;" : ""}"><label>Reps mín</label><input type="text" inputmode="decimal" id="campo-repsmin-${ej.id}" value="${ej.reps_min ?? ""}"></div>
+                <div style="${usaCrono ? "display:none;" : ""}"><label>Reps máx</label><input type="text" inputmode="decimal" id="campo-repsmax-${ej.id}" value="${ej.reps_max ?? ""}"></div>
+                <div style="${usaCrono ? "display:none;" : ""}"><label>RIR</label><input type="text" inputmode="decimal" id="campo-rir-${ej.id}" value="${ej.rir ?? ""}"></div>
+                <button type="button" class="btn-guardar-fila btn-guardar-rapido" onclick="guardarFilaEjercicio('${ej.id}', '${alumnoId}', '${bloque}')">Guardar</button>
+              </div>
+              <button type="button" class="btn-mas" onclick="toggleDetalleEjercicio('${ej.id}')">Peso, descanso, notas, cambiar ejercicio <span id="flecha-ej-${ej.id}">▾</span></button>
               <div class="detalle-ejercicio" id="detalle-ej-${ej.id}" style="display:none;">
                 <div class="campo-nombre-actual">
                   <label>Ejercicio</label>
@@ -2064,51 +2122,57 @@
                   <div class="cambiar-ejercicio-panel" id="cambiar-ej-${ej.id}" style="display:none;"></div>
                 </div>
                 <div class="grid-campos-ej">
-                  <div><label>Series</label><input type="text" id="campo-series-${ej.id}" value="${ej.series ?? ""}"></div>
-                  <div><label>Reps min</label><input type="text" id="campo-repsmin-${ej.id}" value="${ej.reps_min ?? ""}"></div>
-                  <div><label>Reps max</label><input type="text" id="campo-repsmax-${ej.id}" value="${ej.reps_max ?? ""}"></div>
-                  <div><label>RIR</label><input type="text" id="campo-rir-${ej.id}" value="${ej.rir ?? ""}"></div>
-                  <div><label>Descanso (s)</label><input type="text" id="campo-descanso-${ej.id}" value="${ej.descanso_seg ?? ""}"></div>
-                  <div><label>Peso (kg)</label><input type="text" id="campo-peso-${ej.id}" value="${ej.peso_kg ?? ""}"></div>
+                  <div><label>Descanso (s)</label><input type="text" inputmode="decimal" id="campo-descanso-${ej.id}" value="${ej.descanso_seg ?? ""}"></div>
+                  <div><label>Peso (kg)</label><input type="text" inputmode="decimal" id="campo-peso-${ej.id}" value="${ej.peso_kg ?? ""}"></div>
                 </div>
                 <input type="text" class="notas-ej" id="campo-notas-${ej.id}" placeholder="Notas" value="${ej.notas ?? ""}">
                 ${bloque === "Fuerza - Hipertrofia" ? `
                   <div class="campo-peso-base">
                     <label>Peso base a RIR 1</label>
-                    <input type="text" id="campo-pesobase-${ej.id}" value="${pesoBasePorEjercicio[ej.nombre_ejercicio] ?? ""}">
+                    <input type="text" inputmode="decimal" id="campo-pesobase-${ej.id}" value="${pesoBasePorEjercicio[ej.nombre_ejercicio] ?? ""}">
                     <span class="unidad">kg</span>
                   </div>
                 ` : ""}
                 <div class="campo-cronometro">
                   <label class="check-cronometro">
-                    <input type="checkbox" id="campo-usacrono-${ej.id}" ${ej.usa_cronometro ? "checked" : ""} onchange="toggleCampoCrono('${ej.id}')">
+                    <input type="checkbox" id="campo-usacrono-${ej.id}" ${usaCrono ? "checked" : ""} onchange="toggleCampoCrono('${ej.id}')">
                     Usar cronómetro con voz (en vez de series/reps normales)
                   </label>
-                  <div id="campo-duracion-crono-${ej.id}" style="${ej.usa_cronometro ? "" : "display:none;"} margin-top:6px;">
+                  <div id="campo-duracion-crono-${ej.id}" style="${usaCrono ? "" : "display:none;"} margin-top:6px;">
                     <label>Duración de trabajo por ronda (seg)</label>
-                    <input type="text" id="campo-duraciontrabajo-${ej.id}" value="${ej.duracion_trabajo_seg ?? ""}" style="width:80px;">
+                    <input type="text" inputmode="decimal" id="campo-duraciontrabajo-${ej.id}" value="${ej.duracion_trabajo_seg ?? ""}" style="width:80px;">
                     <div class="sin-historial" style="margin-top:4px;">Usa "Series" como cantidad de rondas y "Descanso" como segundos de pausa entre rondas.</div>
                   </div>
                 </div>
-                <div class="acciones-fila-ej">
-                  <button class="btn-mover" onclick="moverEjercicio('${ej.id}', '${idxEj > 0 ? arrEj[idxEj-1].id : ""}', '${alumnoId}', ${dia})" ${idxEj === 0 ? "disabled" : ""}>▲ Subir</button>
-                  <button class="btn-mover" onclick="moverEjercicio('${ej.id}', '${idxEj < arrEj.length-1 ? arrEj[idxEj+1].id : ""}', '${alumnoId}', ${dia})" ${idxEj === arrEj.length-1 ? "disabled" : ""}>▼ Bajar</button>
-                </div>
-                <div class="acciones-fila-ej">
-                  <button class="btn-guardar-fila" onclick="guardarFilaEjercicio('${ej.id}', '${alumnoId}', '${bloque}')">Guardar</button>
-                  <button class="btn-borrar-fila" onclick="borrarFilaEjercicio('${ej.id}','${alumnoId}', ${dia})">Borrar ejercicio</button>
-                </div>
-              </div>            </div>
+                <div class="sin-historial" style="margin-top:8px;">Después de cambiar algo acá, tocá "Guardar" arriba.</div>
+              </div>
+            </div>
           `;
         });
-
-        html += armarBloqueAgregar(catalogo, bloque, lugarAlumno, rutina.id, dia, (nombresDias[dia]||"Dia "+dia), alumnoId, pesoBasePorEjercicio);
-
-        html += `</div></div>`;
       });
 
-      html += `<div class="rutina-planificada" id="planificada-${alumnoId}-${dia}"></div>`;
+      if(dias[dia].length === 0){
+        html += `<div class="sin-historial">Este día no tiene ejercicios todavía.</div>`;
+      }
 
+      // Agregar ejercicio: un solo botón grande al final del día
+      html += `
+        <button type="button" class="btn-agregar-dia" onclick="toggleAgregarDia('${alumnoId}', ${dia})">＋ Agregar ejercicio</button>
+        <div class="panel-agregar-dia" id="agregar-dia-panel-${alumnoId}-${dia}" style="display:none;">
+          <div class="paso-agregar">1. ¿En qué bloque?</div>
+          <div class="chips-bloque">
+            ${ordenBloques.map((b, bi) => `<button type="button" class="chip-bloque" id="chip-bloque-${alumnoId}-${dia}-${bi}" onclick="elegirBloqueAgregar('${alumnoId}', ${dia}, ${bi})">${b}</button>`).join("")}
+          </div>
+          ${ordenBloques.map((b, bi) => `
+            <div id="agregar-bloque-${alumnoId}-${dia}-${bi}" style="display:none;">
+              <div class="paso-agregar">2. Elegí el grupo y tocá los ejercicios</div>
+              ${armarBloqueAgregar(catalogo, b, lugarAlumno, rutina.id, dia, (nombresDias[dia]||"Dia "+dia), alumnoId, pesoBasePorEjercicio)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      html += `<div class="rutina-planificada" id="planificada-${alumnoId}-${dia}"></div>`;
       html += `</div>`;
     });
 
