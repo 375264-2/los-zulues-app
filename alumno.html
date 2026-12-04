@@ -114,6 +114,10 @@
     font-weight:600;
   }
 
+  .tab-label{ text-align:center; line-height:1.2; }
+  .tab-label .tab-dia{ display:block; }
+  .tab-label .tab-foco{ display:block; font-size:10px; font-weight:400; margin-top:2px; opacity:.85; }
+
   .bloque-panel{ display:none; padding:18px 16px 0; }
   .bloque-titulo{
     font-size:12px;
@@ -373,6 +377,36 @@
     renderizar(ejercicios);
   }
 
+  const FOCO_POR_PLAN = {
+    3: {
+      "Lunes": "Glúteos, hombros, pecho y bíceps",
+      "Miércoles": "Cuádriceps, core y espalda",
+      "Viernes": "Isquiotibiales, hombros y tríceps"
+    },
+    4: {
+      "Lunes": "Cuádriceps y core",
+      "Miércoles": "Pecho, bíceps y hombros",
+      "Jueves": "Isquiotibiales y glúteos",
+      "Viernes": "Espalda y tríceps"
+    },
+    5: {
+      "Lunes": "Glúteos y hombros",
+      "Martes": "Espalda y tríceps",
+      "Miércoles": "Cuádriceps y core",
+      "Jueves": "Pecho y bíceps",
+      "Viernes": "Isquiotibiales y hombros"
+    }
+  };
+
+  function focoDelDia(cantidadDias, nombreDia){
+    return (FOCO_POR_PLAN[cantidadDias] || {})[nombreDia] || "";
+  }
+  const NOMBRES_SEMANA_ALUMNO = {
+    3: ["Lunes","Miércoles","Viernes"],
+    4: ["Lunes","Miércoles","Jueves","Viernes"],
+    5: ["Lunes","Martes","Miércoles","Jueves","Viernes"]
+  };
+
   function renderizar(ejercicios){
     document.getElementById("estado").style.display = "none";
 
@@ -393,7 +427,10 @@
 
     ordenDias.forEach((dia, i) => {
       const id = "tab-" + i;
-      const etiqueta = nombresDias[dia] || ("Dia " + dia);
+      const nombreSemana = NOMBRES_SEMANA_ALUMNO[ordenDias.length] ? NOMBRES_SEMANA_ALUMNO[ordenDias.length][i] : null;
+      const etiqueta = nombreSemana
+        ? `<span class="tab-dia">${nombreSemana}</span>${focoDelDia(ordenDias.length, nombreSemana) ? `<span class="tab-foco">${focoDelDia(ordenDias.length, nombreSemana)}</span>` : ""}`
+        : (nombresDias[dia] || ("Dia " + dia));
       tabsEl.insertAdjacentHTML("beforeend", `
         <input type="radio" name="dia" id="${id}" class="tab-input" ${i===0 ? "checked":""} onclick="mostrarPanel(${i})">
         <label for="${id}" class="tab-label">${etiqueta}</label>
