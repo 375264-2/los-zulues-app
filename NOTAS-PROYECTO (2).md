@@ -1,0 +1,94 @@
+# LOS ZULUES TRIBU FITNESS — Notas del proyecto
+
+Última actualización: 4/12/2026
+Dueño: Mario (entrenador personal, San Juan, Argentina). Responder siempre en español, simple y sin jerga.
+
+## Qué es
+App de gestión fitness: el coach arma rutinas y los alumnos las ven en el celular por un link personal (sin login).
+
+## Dónde vive cada cosa
+- **Código**: repositorio GitHub `375264-2/los-zulues-app`, 3 archivos en la raíz.
+- **Publicación**: GitHub Pages → https://375264-2.github.io/los-zulues-app/
+- **Base de datos**: Supabase, proyecto `yrwbhzfbcomwojplrfrb`.
+- **IA de comidas**: Edge Function `analizar-comida` en Supabase, que usa Google Gemini (gratis).
+
+## Páginas
+| Archivo | Quién la usa | Qué hace |
+|---|---|---|
+| `alumno.html` | Alumno | Ve su rutina por día, cronómetro con voz, botón "Terminé mi entrenamiento", evolución (desplegable) |
+| `coach.html` | Coach (con contraseña) | Alta/edición/borrado de alumnos, editor de ejercicios, mediciones, datos nutricionales, catálogo |
+| `comidas.html` | Alumno | Dicta por voz lo que comió; la IA calcula calorías y macros; resumen semanal de proteína |
+
+## Base de datos (Supabase)
+Tablas: `alumnos`, `rutinas`, `rutina_ejercicios`, `catalogo_ejercicios`, `cargas_base`, `mediciones`, `comidas`, `sesiones_completadas`.
+Funciones SQL (rpc): `coach_crear_alumno_y_rutina`, `generar_rutina_semanal`, `calcular_metas_nutricionales`, `coach_actualizar_datos_nutricionales`.
+
+## Decisiones ya tomadas (no volver a discutir)
+- Alumnos entran por link personal; el coach, con contraseña.
+- Rutinas de 3 días (Lun/Mié/Vie) o 5 días (Lun a Vie). No hay opción de 4.
+- Perfiles: A (ciclo activo), B (perimenopausia/menopausia), Lineal (varón).
+- RIR por semana del mesociclo; la semana 4 es descarga (RIR 4 y menos series).
+- Mediciones sin peso corporal, a propósito. Solo las carga el coach.
+- Alimentación: Gemini (capa gratuita), modelo `gemini-3.5-flash-lite`.
+- Hosting en GitHub Pages porque Netlify se quedó sin créditos.
+- Alumnos que entrenan en casa tienen su propio set de ejercicios.
+- Estilo visual: tema claro tipo "piso de gimnasio", verde lima y naranja quemado. El panel del cronómetro queda oscuro a propósito.
+- Fechas en formato argentino (DD/MM/AAAA) y horario de Argentina.
+
+## Alumnos reales cargados
+14: Camilo, Ana Clara, Pauli, Carina, Carina Reta, Gastón, Graciela, Joaquín, Lorena Gilabert, Lucrecia, María del Carmen, Mario, Micaela, Tatiana.
+
+## Último cambio hecho (3/12/2026)
+Rediseño del editor de ejercicios del panel del coach (`coach.html`). Antes eran 3 desplegables (día → bloque → ejercicio). Ahora:
+- Pestañas por día (Lunes, Martes...).
+- Lista plana del día, con títulos de bloque fijos.
+- Cada ejercicio es una tarjeta con series, reps mín, reps máx y RIR siempre visibles, y un botón Guardar.
+- Botones ▲ ▼ 🗑 (subir, bajar, quitar) visibles en cada tarjeta.
+- "Peso, descanso, notas, cambiar ejercicio" queda en un desplegable dentro de la tarjeta.
+- Un solo botón grande "＋ Agregar ejercicio" al final del día: elegir bloque → grupo muscular → tocar ejercicios → "Guardar en la rutina".
+- Al quitar o mover un ejercicio, la vista se queda en el mismo día.
+Estado: probado en pantalla de celular con datos de prueba. Falta que Mario lo pruebe con alumnos reales.
+
+## Cambio del 3/12/2026 (noche): foco muscular por día
+Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.html`). Es solo visual: no cambia la base de datos ni los ejercicios. Criterio de Mario: espalda con tríceps y pecho con bíceps (para no cansar el músculo que ayuda en el ejercicio principal). No hay estudios que comparen directamente estos emparejamientos.
+
+| Plan | Lunes | Martes | Miércoles | Jueves | Viernes |
+|---|---|---|---|---|---|
+| 3 días | Glúteos, hombros, pecho y bíceps | — | Cuádriceps, core y espalda | — | Isquiotibiales, hombros y tríceps |
+| 4 días | Cuádriceps y core | — | Pecho, bíceps y hombros | Isquiotibiales y glúteos | Espalda y tríceps |
+| 5 días | Glúteos y hombros | Espalda y tríceps | Cuádriceps y core | Pecho y bíceps | Isquiotibiales y hombros |
+
+- Los días de la semana dependen de cuántos días tiene la rutina: 3 = Lun/Mié/Vie; 4 = Lun/Mié/Jue/Vie; 5 = Lun a Vie.
+- El único alumno de 4 días hoy es Ana Clara.
+- El foco está en la constante `FOCO_POR_PLAN` al comienzo del código de cada archivo (se cambia en los dos).
+- Las pestañas del alumno ya no muestran el nombre viejo de la base ("Lunes - Tren Superior A").
+
+## Base de datos: cambios del 3/12/2026 (no están en el código, viven en Supabase)
+**Generador de rutinas** (`generar_rutina_semanal`, el mismo que usa "Generar esta rutina" y el alta de alumnos):
+- Para planes de 3, 4 y 5 días arma cada día según su foco muscular (tabla de arriba), con funciones auxiliares `foco_grupos_dia`, `foco_etiqueta_dia` y `ejercicio_coincide_grupo`.
+- Fuerza: reparte 5 ejercicios entre los grupos del día (1 grupo = 4; 2 grupos = 3+2; 3 = 2+2+1; 4 = 2+2+1+1 con 6).
+- Activación neuromuscular: prioriza ejercicios del foco del día. Core: 2 ejercicios todos los días, solo del bloque Core.
+- Respeta el lugar de entrenamiento del alumno (Gimnasio o Casa; los marcados "Ambos" sirven para los dos).
+- Nombre del día guardado: "Lunes - Glúteos y hombros", etc. El plan de 4 días usa Lun/Mié/Jue/Vie.
+- Planes que no son de 3/4/5 días usan el generador anterior (`generar_rutina_semanal_anterior`, también sirve para volver atrás).
+- Probado solo con el plan de 5 días en Camilo. Los planes de 3 y 4 días están programados pero sin probar.
+
+**Catálogo de ejercicios**: depurado de 213 a 191 ejercicios (unificados repetidos, nombres corregidos, "(en casa)" unificados con los de gimnasio y marcados "Ambos"). Cambios clave: "Sentadilla Hack invertida (buenos días y gemelos de pie)" va con isquiotibiales/glúteos/gemelos; "Prensa Hack" sigue siendo de cuádriceps; "Aperturas en polea alta hacia abajo" es pectoral inferior.
+**Respaldos** (tablas en Supabase, sin acceso desde la app): `respaldo_20261203_*` (antes de la ronda 1) y `respaldo_20261203b_*` (antes de la ronda 2), de catálogo, pesos base y rutina_ejercicios.
+**Camilo**: tiene una rutina nueva por foco (activa). Su rutina anterior (id `fbeb7954-d583-4be7-b593-4c20c8ad62eb`) sigue guardada y se puede reactivar. Los demás alumnos no se tocaron.
+**Dato a tener en cuenta**: en las rutinas activas de los alumnos hay unos 76 ejercicios con nombres de un catálogo viejo (sin tildes, ej. "Russian twist"). Funcionan, pero no existen en el catálogo actual; regenerar la rutina los reemplaza.
+
+## Pendiente / a verificar
+- Mario está probando el editor nuevo y los carteles de foco durante unos días.
+- Ordenar el catálogo por músculo dentro de cada categoría (hoy es alfabético).
+- Core: hoy el pool incluye isométricos de piernas y espalda baja (categoría Core del catálogo); decidir si se limita a abdominales/oblicuos.
+- Espalda: los encogimientos de trapecio cuentan como espalda; evaluar limitarlos a 1 por día.
+- Probar los generadores de 3 y 4 días, y decidir si se regeneran las rutinas de los demás alumnos o solo las nuevas.
+- Mario va a cargar/ajustar ejercicios de cada día desde el editor.
+- Idea futura (v2, pausada): IA conversacional para dudas del alumno.
+
+## Cómo trabajar
+1. Leer este archivo y revisar el último commit antes de tocar nada.
+2. Hacer una sola cosa por vez.
+3. Al terminar, actualizar este archivo (qué se hizo, qué queda).
+4. Publicar los cambios en GitHub; no pedirle a Mario que suba archivos a mano.
