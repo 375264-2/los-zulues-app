@@ -119,6 +119,11 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - **Patada de glúteos en polea baja**: oculta (no le gusta a Mario); se puede volver a mostrar desde Catálogo.
 - Respaldo: `respaldo_20261205g_catalogo_ejercicios` y `respaldo_20261205h_catalogo_ejercicios`.
 
+## Regeneración final del 5/12/2026 (tarde)
+- Se regeneraron las rutinas de los 21 alumnos con todos los criterios de arriba (foco, Core antes de Fuerza, HIT diario, complementos, búlgara/sillón, multi→mono por músculo). Mantienen su semana, perfil y cantidad de días. Las rutinas anteriores quedan guardadas (desactivadas). Respaldo: `respaldo_20261205i_rutinas` y `respaldo_20261205i_rutina_ejercicios`.
+- Verificado: 1 rutina activa por alumno, 1 HIT por día, ningún ejercicio fuera del catálogo, ningún ejercicio de gimnasio en alumnos de casa.
+- Plan de 3 días con 7 ejercicios de fuerza por día (pendiente confirmar si se baja a 6).
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
