@@ -2055,6 +2055,23 @@
     panel.style.display = panel.style.display === "block" ? "none" : "block";
   }
 
+  function agregarHitDelDia(alumnoId, dia, idxHit){
+    const panel = document.getElementById(`agregar-dia-panel-${alumnoId}-${dia}`);
+    panel.style.display = "block";
+    elegirBloqueAgregar(alumnoId, dia, idxHit);
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  async function dejarHitEnBlanco(alumnoId, dia, rutinaId){
+    if(!confirm("¿Quitar los ejercicios HIT de este día y dejar el bloque en blanco?")) return;
+    const { error } = await sb.from("rutina_ejercicios").delete().eq("rutina_id", rutinaId).eq("dia", dia).eq("bloque", "Bloque HIT");
+    if(error){
+      alert("Error: " + error.message);
+      return;
+    }
+    await cargarEjerciciosRutina(alumnoId, dia);
+  }
+
   function elegirBloqueAgregar(alumnoId, dia, idx){
     document.querySelectorAll(`[id^="agregar-bloque-${alumnoId}-${dia}-"]`).forEach(d => d.style.display = "none");
     document.querySelectorAll(`[id^="chip-bloque-${alumnoId}-${dia}-"]`).forEach(b => b.classList.remove("activo"));
@@ -2137,7 +2154,15 @@
       // Lista plana del día: título de bloque fijo + tarjetas de ejercicios
       ordenBloques.forEach(bloque => {
         const lista = bloques[bloque] || [];
-        if(lista.length === 0) return;
+        if(lista.length === 0 && bloque !== "Bloque HIT") return;
+        if(lista.length === 0){
+          // El HIT figura todos los días aunque esté en blanco; el coach decide si agrega ejercicios
+          const idxHit = ordenBloques.indexOf("Bloque HIT");
+          html += `<div class="bloque-titulo-fijo">Bloque HIT (en blanco)</div>
+            <div class="sin-historial">Este día queda sin HIT. Si querés, agregá uno.</div>
+            <button type="button" class="btn-agregar-dia" onclick="agregarHitDelDia('${alumnoId}', ${dia}, ${idxHit})">＋ Agregar ejercicio HIT</button>`;
+          return;
+        }
         html += `<div class="bloque-titulo-fijo">${bloque} (${lista.length})</div>`;
         lista.forEach((ej, idxEj, arrEj) => {
           const usaCrono = !!ej.usa_cronometro;
@@ -2199,6 +2224,9 @@
             </div>
           `;
         });
+        if(bloque === "Bloque HIT"){
+          html += `<button type="button" class="btn-cambiar-ejercicio" style="margin:6px 0 10px;" onclick="dejarHitEnBlanco('${alumnoId}', ${dia}, '${rutina.id}')">Dejar el HIT en blanco</button>`;
+        }
       });
 
       if(dias[dia].length === 0){

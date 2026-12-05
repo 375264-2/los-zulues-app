@@ -95,7 +95,8 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 ## Cambio del 5/12/2026: Bloque HIT
 - Nueva columna `intensidad` (Suave / Intenso) en `catalogo_ejercicios`, usada solo en Bloque HIT. En el editor del coach, al agregar o cambiar un ejercicio HIT los grupos son "Suave" e "Intenso" (en vez de grupo muscular), y cada ejercicio muestra su etiqueta.
 - Se agregaron 14 ejercicios HIT: 9 sin equipo (casa y gimnasio) y 5 de intervalos en máquina. Saltos a la cuerda con doble pasada pasó a casa y gimnasio. Respaldo: `respaldo_20261205a_catalogo_ejercicios`.
-- Pendiente: decidir si el generador agrega HIT por defecto.
+- **HIT todos los días (decidido 5/12)**: el generador agrega 1 ejercicio HIT al final de cada día (después de Hipertrofia; 3 rondas de 30 s con 15 s de pausa, cronómetro; respeta el lugar de entrenamiento y no repite en la semana). Las rutinas activas de todos los alumnos recibieron 1 HIT en los días que no tenían (respaldo `respaldo_20261205b_rutina_ejercicios`).
+- En el editor del coach, el Bloque HIT aparece siempre en cada día. Si tiene ejercicios hay un botón "Dejar el HIT en blanco"; si está vacío figura como "Bloque HIT (en blanco)" con botón "＋ Agregar ejercicio HIT". En la página del alumno un HIT vacío no se muestra.
 
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
