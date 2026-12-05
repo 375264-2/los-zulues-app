@@ -101,7 +101,7 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 ## Planes por alumno (confirmados por Mario el 5/12/2026)
 - **5 días (12)**: Camilo, Carina, Gastón, Lorena Gilabert, María del Carmen, Mario, Micaela, Naty, Ana Clara, Ailen, Catalina, Graciela.
 - **4 días (1)**: Javi Nesman (lunes, miércoles, jueves y viernes; no va los martes).
-- **3 días en gimnasio (6)**: Carina Reta, Lucrecia, Marianela, Sofía, Pauli, Majo De la vega (Carina Reta no fue nombrada de nuevo; se dejó en 3 días).
+- **3 días en gimnasio (6)**: Carina Reta, Lucrecia, Marianela, Sofía, Pauli, Majo De la vega (Carina Reta está en receso, en espera: se deja como está, en 3 días, hasta saber si vuelve).
 - **3 días en casa (2)**: Yolanda y Joaquín (Joaquín pasó a lugar "Casa").
 - Los alumnos no guardan su cantidad de días: sale de la rutina activa. Si cambia, hay que regenerar la rutina con esa cantidad de días. Respaldos: `respaldo_20261205c_*` y `respaldo_20261205d_*`.
 
