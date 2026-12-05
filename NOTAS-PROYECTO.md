@@ -90,6 +90,7 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - **Catálogo ordenado por músculo**: nueva columna `orden_musculo` en `catalogo_ejercicios` (solo Fuerza-Hipertrofia). Piernas: cuádriceps, isquiotibiales, glúteos, gemelos, aductores. Espalda: jalones/dominadas, remos, espalda baja, trapecio. Pecho: medio, superior, inferior (press, aperturas, flexiones). Hombros: anterior, lateral, posterior. Brazos: bíceps, tríceps. El panel (`coach.html`) ordena con esa columna. Un ejercicio nuevo queda con 0 (al principio) hasta que se le asigne número.
 - **Rutinas de todos los alumnos regeneradas** por foco muscular (20 alumnos; Camilo ya la tenía). Mantienen su semana de mesociclo, perfil y cantidad de días. Las rutinas anteriores quedan guardadas (desactivadas) y se pueden reactivar. Respaldo: `respaldo_20261204k_rutinas` y `respaldo_20261204k_rutina_ejercicios`.
 - Ningún ejercicio de las rutinas activas queda fuera del catálogo actual.
+- **Bloque HIT**: el generador NO arma HIT (nunca lo hizo; Mario lo agrega a mano al final del día). Al regenerar se perdieron los HIT de 7 alumnos (Gastón, Carina, Lorena, Majo, Marianela, Micaela, Naty); se restauraron (8 ejercicios) en el mismo día de la semana. Pendiente: decidir si el generador debe agregar HIT por defecto.
 
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
