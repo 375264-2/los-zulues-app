@@ -263,6 +263,36 @@
   }
   .sin-evolucion{ color:var(--text-dim); font-size:13px; margin-top:10px; }
 </style>
+<meta name="theme-color" content="#1a1d15">
+<meta name="apple-mobile-web-app-title" content="Mi rutina">
+<script>
+  // Para poder "instalar" la rutina como app: el manifest se arma con el id de cada alumno
+  (function(){
+    try{
+      var id = new URLSearchParams(location.search).get("id");
+      try{ if(id) localStorage.setItem("zulues_alumno_id", id); else id = localStorage.getItem("zulues_alumno_id"); }catch(e){}
+      if(!id) return;
+      var base = location.origin + location.pathname.replace(/[^\/]*$/, "");
+      var manifest = {
+        name: "Mi rutina - LOS ZULUES TRIBU FITNESS",
+        short_name: "Mi rutina",
+        start_url: base + "alumno.html?id=" + encodeURIComponent(id),
+        scope: base,
+        display: "standalone",
+        background_color: "#1a1d15",
+        theme_color: "#1a1d15",
+        icons: [
+          { src: base + "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: base + "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
+        ]
+      };
+      var url = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      var link = document.createElement("link");
+      link.rel = "manifest"; link.href = url;
+      document.head.appendChild(link);
+    }catch(e){}
+  })();
+</script>
 </head>
 <body>
 
@@ -330,7 +360,10 @@
 
   async function cargar(){
     const params = new URLSearchParams(window.location.search);
-    const alumnoId = params.get("id");
+    let alumnoId = params.get("id");
+    if(!alumnoId){
+      try{ alumnoId = localStorage.getItem("zulues_alumno_id"); }catch(e){}
+    }
 
     if(!alumnoId){
       mostrarEstado("Falta el enlace correcto. Pedile a tu coach que te reenvíe el link de tu rutina.");

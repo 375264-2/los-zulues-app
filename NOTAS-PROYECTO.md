@@ -130,6 +130,10 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 ## Ícono de acceso directo (5/12/2026)
 - Íconos cuadrados con el logo: `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (raíz del repo). `coach.html` además tiene `manifest-coach.webmanifest` (nombre "Panel Zulues", abre `coach.html`, pantalla completa). Si ya existía un acceso directo en el teléfono hay que borrarlo y volver a crearlo para que tome el ícono.
 
+## App instalable para alumnos (5/12/2026)
+- `alumno.html` arma un manifest dinámico con el id del alumno (nombre "Mi rutina", abre su rutina en pantalla completa) y guarda el id en el teléfono (`localStorage`, clave `zulues_alumno_id`); si la app se abre sin `?id=` usa el guardado. En Android: Chrome → tres puntitos → "Instalar app". En iPhone: Safari → Compartir → "Agregar a pantalla de inicio" (usa `apple-touch-icon.png`).
+- Probado el armado del manifest en navegador de prueba; la instalación real en teléfono la prueba Mario.
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
