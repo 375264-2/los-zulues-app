@@ -124,6 +124,9 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Verificado: 1 rutina activa por alumno, 1 HIT por día, ningún ejercicio fuera del catálogo, ningún ejercicio de gimnasio en alumnos de casa.
 - **Plan de 3 días: base de 6 ejercicios de fuerza por día** (decidido por Mario; con los complementos queda lunes 6, miércoles 8, viernes 8). Se regeneraron los 8 alumnos de 3 días. Respaldo: `respaldo_20261205j_*`.
 
+## Vista previa al compartir el link (5/12/2026)
+- `logo-zulues.jpg` (1200x630, en la raíz del repo) es la imagen que muestra WhatsApp al mandar los links de `alumno.html` y `comidas.html`, con etiquetas Open Graph en el `<head>`. Para cambiar la imagen: subir otra con el mismo nombre. WhatsApp guarda la vista previa en memoria; los links ya enviados pueden tardar en actualizarse.
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
