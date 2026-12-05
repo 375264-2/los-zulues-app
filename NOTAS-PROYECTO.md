@@ -107,7 +107,7 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ## Cambios del generador del 5/12/2026 (cobertura semanal)
 - **Complementos semanales**: el día de cuádriceps suma 1 ejercicio de gemelos; el día de isquiotibiales suma 1 de aductores y 1 de espalda baja (hiperextensión lumbar). Van después de los ejercicios principales, con 3 series (2 en la semana de descarga).
-- **Plan de 3 días**: 7 ejercicios de fuerza por día (antes 5) cuando se usa el valor por defecto; así pecho, bíceps y tríceps no quedan con 1 solo ejercicio.
+- **Plan de 3 días**: 6 ejercicios de fuerza por día (antes 5; primero se probó con 7) cuando se usa el valor por defecto; así pecho, bíceps y tríceps no quedan con 1 solo ejercicio.
 - **Máximo 1 peso muerto por día** (además del máximo de 1 encogimiento de trapecio).
 - Ejercicios nuevos para casa: aductores acostado de costado, hiperextensión lumbar en el suelo, puente de glúteos en el suelo (2 versiones), patada de glúteo en cuatro apoyos, peso muerto rumano a una pierna, curl de isquiotibiales con toalla.
 - Respaldos: `respaldo_20261205e_*` y `respaldo_20261205f_*`. Las rutinas ya armadas NO se regeneraron con estos cambios (decide Mario).
@@ -122,7 +122,7 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 ## Regeneración final del 5/12/2026 (tarde)
 - Se regeneraron las rutinas de los 21 alumnos con todos los criterios de arriba (foco, Core antes de Fuerza, HIT diario, complementos, búlgara/sillón, multi→mono por músculo). Mantienen su semana, perfil y cantidad de días. Las rutinas anteriores quedan guardadas (desactivadas). Respaldo: `respaldo_20261205i_rutinas` y `respaldo_20261205i_rutina_ejercicios`.
 - Verificado: 1 rutina activa por alumno, 1 HIT por día, ningún ejercicio fuera del catálogo, ningún ejercicio de gimnasio en alumnos de casa.
-- Plan de 3 días con 7 ejercicios de fuerza por día (pendiente confirmar si se baja a 6).
+- **Plan de 3 días: base de 6 ejercicios de fuerza por día** (decidido por Mario; con los complementos queda lunes 6, miércoles 8, viernes 8). Se regeneraron los 8 alumnos de 3 días. Respaldo: `respaldo_20261205j_*`.
 
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
