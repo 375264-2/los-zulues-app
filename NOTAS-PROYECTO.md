@@ -92,6 +92,11 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Ningún ejercicio de las rutinas activas queda fuera del catálogo actual.
 - **Bloque HIT**: el generador NO arma HIT (nunca lo hizo; Mario lo agrega a mano al final del día). Al regenerar se perdieron los HIT de 7 alumnos (Gastón, Carina, Lorena, Majo, Marianela, Micaela, Naty); se restauraron (8 ejercicios) en el mismo día de la semana. Pendiente: decidir si el generador debe agregar HIT por defecto.
 
+## Cambio del 5/12/2026: Bloque HIT
+- Nueva columna `intensidad` (Suave / Intenso) en `catalogo_ejercicios`, usada solo en Bloque HIT. En el editor del coach, al agregar o cambiar un ejercicio HIT los grupos son "Suave" e "Intenso" (en vez de grupo muscular), y cada ejercicio muestra su etiqueta.
+- Se agregaron 14 ejercicios HIT: 9 sin equipo (casa y gimnasio) y 5 de intervalos en máquina. Saltos a la cuerda con doble pasada pasó a casa y gimnasio. Respaldo: `respaldo_20261205a_catalogo_ejercicios`.
+- Pendiente: decidir si el generador agrega HIT por defecto.
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.

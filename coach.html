@@ -1739,9 +1739,18 @@
 
   async function obtenerCatalogo(){
     if(catalogoEjerciciosCache) return catalogoEjerciciosCache;
-    const { data } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, bloque, zona_corporal, grupo_muscular, categoria_simple, usa_cronometro_default, ubicacion").eq("activo", true).order("orden_musculo").order("nombre_ejercicio");
+    const { data } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, bloque, zona_corporal, grupo_muscular, categoria_simple, usa_cronometro_default, ubicacion, intensidad").eq("activo", true).order("orden_musculo").order("nombre_ejercicio");
     catalogoEjerciciosCache = data || [];
     return catalogoEjerciciosCache;
+  }
+
+  // En el Bloque HIT los ejercicios se agrupan por intensidad (Suave / Intenso); en el resto, por grupo muscular
+  function grupoCatalogo(e){
+    if(e.bloque === "Bloque HIT" && e.intensidad) return e.intensidad;
+    return e.categoria_simple || "Cuerpo Completo";
+  }
+  function etiquetaIntensidad(e){
+    return (e.bloque === "Bloque HIT" && e.intensidad) ? ` <small style="opacity:.6">· ${e.intensidad}</small>` : "";
   }
 
   function opcionesCatalogoPorBloque(catalogo, bloque, seleccionado, lugar){
@@ -1803,8 +1812,8 @@
     const filtrados = catalogoFiltradoPorBloque(catalogo, bloque, lugar);
     contextoAgregarPorContenedor[contId] = { filtrados, rutinaId, dia, nombreDia, bloque, alumnoId, pesoBasePorEjercicio: pesoBasePorEjercicio || {} };
 
-    const ORDEN_GRUPOS_SIMPLES = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
-    const grupos = [...new Set(filtrados.map(e => e.categoria_simple || "Cuerpo Completo"))]
+    const ORDEN_GRUPOS_SIMPLES = ["Suave", "Intenso", "Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
+    const grupos = [...new Set(filtrados.map(e => grupoCatalogo(e)))]
       .sort((a,b) => ORDEN_GRUPOS_SIMPLES.indexOf(a) - ORDEN_GRUPOS_SIMPLES.indexOf(b));
 
     const gruposHtml = grupos.map(g =>
@@ -1833,8 +1842,8 @@
     const filtrados = catalogoFiltradoPorBloque(catalogo, bloque, lugar);
     contextoCambiarEjercicio[ejercicioId] = { filtrados };
 
-    const ORDEN_GRUPOS_SIMPLES = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
-    const grupos = [...new Set(filtrados.map(e => e.categoria_simple || "Cuerpo Completo"))]
+    const ORDEN_GRUPOS_SIMPLES = ["Suave", "Intenso", "Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
+    const grupos = [...new Set(filtrados.map(e => grupoCatalogo(e)))]
       .sort((a,b) => ORDEN_GRUPOS_SIMPLES.indexOf(a) - ORDEN_GRUPOS_SIMPLES.indexOf(b));
 
     cont.innerHTML = `
@@ -1852,10 +1861,10 @@
     const ctx = contextoCambiarEjercicio[ejercicioId];
     const lista = document.getElementById("lista-cambiar-" + ejercicioId);
     lista.style.display = "block";
-    const filtrados = ctx.filtrados.filter(e => (e.categoria_simple || "Cuerpo Completo") === grupo);
+    const filtrados = ctx.filtrados.filter(e => grupoCatalogo(e) === grupo);
     lista.innerHTML = filtrados.map(e => `
       <div class="item-cmp" onclick="elegirNuevoEjercicio('${ejercicioId}','${escJs(e.nombre_ejercicio)}')">
-        <span>${e.nombre_ejercicio}</span>
+        <span>${e.nombre_ejercicio}${etiquetaIntensidad(e)}</span>
       </div>
     `).join("");
   }
@@ -1874,7 +1883,7 @@
     const lista = document.getElementById("lista-" + contId);
     lista.style.display = "block";
 
-    const filtrados = ctx.filtrados.filter(e => (e.categoria_simple || "Cuerpo Completo") === grupo);
+    const filtrados = ctx.filtrados.filter(e => grupoCatalogo(e) === grupo);
 
     if(filtrados.length === 0){
       lista.innerHTML = `<div class="sin-historial">No hay ejercicios en este grupo para el lugar de entrenamiento del alumno.</div>`;
@@ -1885,7 +1894,7 @@
       const marcado = obtenerListaSeleccionados(ctx.alumnoId, ctx.dia).some(i => i.nombre === e.nombre_ejercicio && i.bloque === ctx.bloque);
       return `
         <div class="ejercicio-item-agregar${marcado ? " marcado" : ""}" onclick="marcarEjercicioParaRutina('${contId}','${escJs(e.nombre_ejercicio)}', this)">
-          <span>${e.nombre_ejercicio}</span>
+          <span>${e.nombre_ejercicio}${etiquetaIntensidad(e)}</span>
           <span class="agregar-plus">${marcado ? "✓" : "＋"}</span>
         </div>
       `;
