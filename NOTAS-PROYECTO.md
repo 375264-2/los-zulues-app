@@ -105,6 +105,13 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - **3 días en casa (2)**: Yolanda y Joaquín (Joaquín pasó a lugar "Casa").
 - Los alumnos no guardan su cantidad de días: sale de la rutina activa. Si cambia, hay que regenerar la rutina con esa cantidad de días. Respaldos: `respaldo_20261205c_*` y `respaldo_20261205d_*`.
 
+## Cambios del generador del 5/12/2026 (cobertura semanal)
+- **Complementos semanales**: el día de cuádriceps suma 1 ejercicio de gemelos; el día de isquiotibiales suma 1 de aductores y 1 de espalda baja (hiperextensión lumbar). Van después de los ejercicios principales, con 3 series (2 en la semana de descarga).
+- **Plan de 3 días**: 7 ejercicios de fuerza por día (antes 5) cuando se usa el valor por defecto; así pecho, bíceps y tríceps no quedan con 1 solo ejercicio.
+- **Máximo 1 peso muerto por día** (además del máximo de 1 encogimiento de trapecio).
+- Ejercicios nuevos para casa: aductores acostado de costado, hiperextensión lumbar en el suelo, puente de glúteos en el suelo (2 versiones), patada de glúteo en cuatro apoyos, peso muerto rumano a una pierna, curl de isquiotibiales con toalla.
+- Respaldos: `respaldo_20261205e_*` y `respaldo_20261205f_*`. Las rutinas ya armadas NO se regeneraron con estos cambios (decide Mario).
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
