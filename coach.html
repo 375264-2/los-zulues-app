@@ -984,7 +984,7 @@
       porBloque[e.bloque].push(e);
     });
 
-    const ORDEN = ["Entrada en Calor", "Activacion Neuromuscular", "Fuerza - Hipertrofia", "Core", "Bloque HIT"];
+    const ORDEN = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Bloque HIT"];
     const ordenBloques = ORDEN.filter(b => porBloque[b]);
     Object.keys(porBloque).forEach(b => { if(!ordenBloques.includes(b)) ordenBloques.push(b); });
 
@@ -1731,7 +1731,7 @@
     return (FOCO_POR_PLAN[cantidadDias] || {})[nombreDia] || "";
   }
 
-  const ORDEN_BLOQUES_EDITOR = ["Entrada en Calor", "Activacion Neuromuscular", "Fuerza - Hipertrofia", "Core", "Bloque HIT"];
+  const ORDEN_BLOQUES_EDITOR = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Bloque HIT"];
 
   async function obtenerCatalogo(){
     if(catalogoEjerciciosCache) return catalogoEjerciciosCache;
