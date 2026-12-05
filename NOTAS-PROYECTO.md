@@ -79,11 +79,11 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 **Dato a tener en cuenta**: en las rutinas activas de los alumnos hay unos 76 ejercicios con nombres de un catálogo viejo (sin tildes, ej. "Russian twist"). Funcionan, pero no existen en el catálogo actual; regenerar la rutina los reemplaza.
 
 ## Cambio del 4/12/2026: nombres en español y ejercicios ocultos
-- Se renombran los ejercicios para que los alumnos los entiendan (inglés guardado en `nombre_ingles`). Hecho: Activación Neuromuscular, Bloque HIT y Core. Falta: Entrada en Calor, Fuerza-Hipertrofia (de a un bloque, Mario confirma cada lista).
+- Se renombran los ejercicios para que los alumnos los entiendan (inglés guardado en `nombre_ingles`). Hecho: Activación Neuromuscular, Bloque HIT, Core (ahora 36 ejercicios, con cronómetro en los isométricos) y Entrada en Calor. Falta: Fuerza-Hipertrofia (95) (de a un bloque, Mario confirma cada lista).
 - Nueva columna `activo` en `catalogo_ejercicios`: un ejercicio oculto queda guardado pero no aparece en el editor ni lo elige el generador. En Catálogo del coach hay botón Ocultar/Mostrar. Ocultos en HIT: cuerdas de batalla, arrastre de trineo, empuje de trineo.
 - Orden nuevo de bloques: Entrada en Calor → Activación Neuromuscular → **Core** → Fuerza-Hipertrofia → Bloque HIT (en generador, alumno.html y coach.html). Las rutinas ya armadas se muestran en el orden nuevo; no hace falta regenerarlas.
 - Core: se dejan en el pool los isométricos de piernas/espalda baja (Mario lo decidió). Superman pasó a llamarse "Superman isométrico".
-- Respaldos: `respaldo_20261204b_*` y `respaldo_20261204c_*`.
+- Respaldos: `respaldo_20261204b_*` y `respaldo_20261204c_*` y `respaldo_20261204d_*`.
 - Duplicado a corregir: "Hip thrust con barra" y "Hip Thrust con barra".
 
 ## Pendiente / a verificar
