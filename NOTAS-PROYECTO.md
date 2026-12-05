@@ -113,11 +113,11 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Respaldos: `respaldo_20261205e_*` y `respaldo_20261205f_*`. Las rutinas ya armadas NO se regeneraron con estos cambios (decide Mario).
 
 ## Criterios de Mario para armar fuerza (5/12/2026, tarde)
-- **Multiarticulares primero, monoarticulares al final** en cada día de Fuerza-Hipertrofia (columna `articulacion` = Multi/Mono en `catalogo_ejercicios`; lo que no está marcado cuenta como Multi). Mono: extensión de cuádriceps, curls, aductores/abducción, patadas, hiperextensiones, talones, aperturas/cruces, pullover, elevaciones laterales/frontales, vuelo de pájaro, face pull, encogimientos, press francés y extensiones de tríceps, puentes de glúteos en el suelo/rana. Hip thrust con barra cuenta como Multi.
+- **Multiarticulares primero, monoarticulares al final, dentro de cada músculo** (decidido 5/12 tarde; no mezclado entre músculos). Además, cada músculo con 2 o más ejercicios lleva mezcla de multi y mono (mitad y mitad, mínimo 1 mono; si el músculo no tiene de un tipo, se completa con el otro, por ejemplo bíceps solo tiene monos). Los complementos van pegados a su músculo: sillón y gemelos después de cuádriceps; aductores y espalda baja después de isquiotibiales. Clasificación (columna `articulacion` en `catalogo_ejercicios`, Fuerza-Hipertrofia) (columna `articulacion` = Multi/Mono en `catalogo_ejercicios`; lo que no está marcado cuenta como Multi). Mono: extensión de cuádriceps, curls, aductores/abducción, patadas, hiperextensiones, talones, aperturas/cruces, pullover, elevaciones laterales/frontales, vuelo de pájaro, face pull, encogimientos, press francés y extensiones de tríceps, puentes de glúteos en el suelo/rana. Hip thrust con barra cuenta como Multi.
 - **Días de glúteos**: siempre incluyen sentadilla búlgara (con mancuernas en gimnasio, apoyada en silla en casa). La sentadilla búlgara no se elige en días de cuádriceps.
 - **Días de cuádriceps**: siempre suman "sillón de cuádriceps" (extensión de cuádriceps en máquina; en casa no hay equivalente).
 - **Patada de glúteos en polea baja**: oculta (no le gusta a Mario); se puede volver a mostrar desde Catálogo.
-- Respaldo: `respaldo_20261205g_catalogo_ejercicios`.
+- Respaldo: `respaldo_20261205g_catalogo_ejercicios` y `respaldo_20261205h_catalogo_ejercicios`.
 
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
