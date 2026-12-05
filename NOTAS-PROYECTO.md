@@ -127,6 +127,9 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 ## Vista previa al compartir el link (5/12/2026)
 - `logo-zulues.jpg` (1200x630, en la raíz del repo) es la imagen que muestra WhatsApp al mandar los links de `alumno.html` y `comidas.html`, con etiquetas Open Graph en el `<head>`. Para cambiar la imagen: subir otra con el mismo nombre. WhatsApp guarda la vista previa en memoria; los links ya enviados pueden tardar en actualizarse.
 
+## Ícono de acceso directo (5/12/2026)
+- Íconos cuadrados con el logo: `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (raíz del repo). `coach.html` además tiene `manifest-coach.webmanifest` (nombre "Panel Zulues", abre `coach.html`, pantalla completa). Si ya existía un acceso directo en el teléfono hay que borrarlo y volver a crearlo para que tome el ícono.
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
