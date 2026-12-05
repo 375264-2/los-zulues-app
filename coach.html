@@ -969,8 +969,9 @@
 
     const { data, error } = await sb
       .from("catalogo_ejercicios")
-      .select("id, nombre_ejercicio, bloque, zona_corporal, activo")
+      .select("id, nombre_ejercicio, bloque, zona_corporal, activo, categoria_simple, orden_musculo")
       .order("bloque")
+      .order("orden_musculo")
       .order("nombre_ejercicio");
 
     if(error || !data){
@@ -984,6 +985,9 @@
       porBloque[e.bloque].push(e);
     });
 
+    const ORDEN_CAT = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
+    const posCat = e => { const i = ORDEN_CAT.indexOf(e.categoria_simple); return i < 0 ? 99 : i; };
+    Object.keys(porBloque).forEach(b => porBloque[b].sort((x, y) => posCat(x) - posCat(y) || (x.orden_musculo||0) - (y.orden_musculo||0) || x.nombre_ejercicio.localeCompare(y.nombre_ejercicio, "es")));
     const ORDEN = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Bloque HIT"];
     const ordenBloques = ORDEN.filter(b => porBloque[b]);
     Object.keys(porBloque).forEach(b => { if(!ordenBloques.includes(b)) ordenBloques.push(b); });
@@ -1735,7 +1739,7 @@
 
   async function obtenerCatalogo(){
     if(catalogoEjerciciosCache) return catalogoEjerciciosCache;
-    const { data } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, bloque, zona_corporal, grupo_muscular, categoria_simple, usa_cronometro_default, ubicacion").eq("activo", true).order("nombre_ejercicio");
+    const { data } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, bloque, zona_corporal, grupo_muscular, categoria_simple, usa_cronometro_default, ubicacion").eq("activo", true).order("orden_musculo").order("nombre_ejercicio");
     catalogoEjerciciosCache = data || [];
     return catalogoEjerciciosCache;
   }

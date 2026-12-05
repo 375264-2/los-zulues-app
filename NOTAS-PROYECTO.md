@@ -84,12 +84,16 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Orden nuevo de bloques: Entrada en Calor → Activación Neuromuscular → **Core** → Fuerza-Hipertrofia → Bloque HIT (en generador, alumno.html y coach.html). Las rutinas ya armadas se muestran en el orden nuevo; no hace falta regenerarlas.
 - Generador: máximo 1 encogimiento de trapecio por día. Core se inserta antes de Fuerza con el orden correcto (probado: sin órdenes repetidos).
 - Core: se dejan en el pool los isométricos de piernas/espalda baja (Mario lo decidió). Superman pasó a llamarse "Superman isométrico".
-- Respaldos: `respaldo_20261204b_*` y `respaldo_20261204c_*` y `respaldo_20261204d_*` y `respaldo_20261204e_*`, `f` a `j`.
+- Respaldos: `respaldo_20261204b_*` y `respaldo_20261204c_*` y `respaldo_20261204d_*` y `respaldo_20261204e_*`, `f` a `k`.
+
+## Cambios del 4/12/2026 (noche, final)
+- **Catálogo ordenado por músculo**: nueva columna `orden_musculo` en `catalogo_ejercicios` (solo Fuerza-Hipertrofia). Piernas: cuádriceps, isquiotibiales, glúteos, gemelos, aductores. Espalda: jalones/dominadas, remos, espalda baja, trapecio. Pecho: medio, superior, inferior (press, aperturas, flexiones). Hombros: anterior, lateral, posterior. Brazos: bíceps, tríceps. El panel (`coach.html`) ordena con esa columna. Un ejercicio nuevo queda con 0 (al principio) hasta que se le asigne número.
+- **Rutinas de todos los alumnos regeneradas** por foco muscular (20 alumnos; Camilo ya la tenía). Mantienen su semana de mesociclo, perfil y cantidad de días. Las rutinas anteriores quedan guardadas (desactivadas) y se pueden reactivar. Respaldo: `respaldo_20261204k_rutinas` y `respaldo_20261204k_rutina_ejercicios`.
+- Ningún ejercicio de las rutinas activas queda fuera del catálogo actual.
 
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
-- Ordenar el catálogo por músculo dentro de cada categoría (hoy es alfabético).
-- Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Falta decidir si se regeneran las rutinas de los demás alumnos o solo las nuevas (las actuales usan nombres viejos en unas 470 filas, salvo los renombrados en cascada).
+- Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
 - Mario va a cargar/ajustar ejercicios de cada día desde el editor.
 - Idea futura (v2, pausada): IA conversacional para dudas del alumno.
 
