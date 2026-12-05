@@ -969,7 +969,7 @@
 
     const { data, error } = await sb
       .from("catalogo_ejercicios")
-      .select("id, nombre_ejercicio, bloque, zona_corporal")
+      .select("id, nombre_ejercicio, bloque, zona_corporal, activo")
       .order("bloque")
       .order("nombre_ejercicio");
 
@@ -996,16 +996,26 @@
         html += `
           <div class="fila-catalogo">
             <div>
-              <div class="nombre-catalogo">${e.nombre_ejercicio}</div>
+              <div class="nombre-catalogo" style="${e.activo===false?'opacity:.5':''}">${e.nombre_ejercicio}${e.activo===false?' (oculto)':''}</div>
               <div class="zona-catalogo">${e.zona_corporal || ""}</div>
             </div>
-            <button class="btn-borrar-peso" onclick="borrarEjercicioCatalogo('${e.id}')">Borrar</button>
+            <div style="display:flex;gap:6px">
+              <button class="btn-borrar-peso" style="background:#eee;color:#333" onclick="ocultarEjercicioCatalogo('${e.id}', ${e.activo===false})">${e.activo===false?'Mostrar':'Ocultar'}</button>
+              <button class="btn-borrar-peso" onclick="borrarEjercicioCatalogo('${e.id}')">Borrar</button>
+            </div>
           </div>
         `;
       });
     });
 
     cont.innerHTML = html;
+  }
+
+  async function ocultarEjercicioCatalogo(id, estaOculto){
+    const { error } = await sb.from("catalogo_ejercicios").update({ activo: estaOculto }).eq("id", id);
+    if(error){ alert("Error: " + error.message); return; }
+    catalogoEjerciciosCache = null;
+    await cargarListaCatalogo();
   }
 
   async function borrarEjercicioCatalogo(id){
@@ -1725,7 +1735,7 @@
 
   async function obtenerCatalogo(){
     if(catalogoEjerciciosCache) return catalogoEjerciciosCache;
-    const { data } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, bloque, zona_corporal, grupo_muscular, categoria_simple, usa_cronometro_default, ubicacion").order("nombre_ejercicio");
+    const { data } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, bloque, zona_corporal, grupo_muscular, categoria_simple, usa_cronometro_default, ubicacion").eq("activo", true).order("nombre_ejercicio");
     catalogoEjerciciosCache = data || [];
     return catalogoEjerciciosCache;
   }

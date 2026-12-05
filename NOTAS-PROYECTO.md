@@ -1,6 +1,6 @@
 # LOS ZULUES TRIBU FITNESS — Notas del proyecto
 
-Última actualización: 4/12/2026
+Última actualización: 4/12/2026 (noche)
 Dueño: Mario (entrenador personal, San Juan, Argentina). Responder siempre en español, simple y sin jerga.
 
 ## Qué es
@@ -77,6 +77,12 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 **Respaldos** (tablas en Supabase, sin acceso desde la app): `respaldo_20261203_*` (antes de la ronda 1) y `respaldo_20261203b_*` (antes de la ronda 2), de catálogo, pesos base y rutina_ejercicios.
 **Camilo**: tiene una rutina nueva por foco (activa). Su rutina anterior (id `fbeb7954-d583-4be7-b593-4c20c8ad62eb`) sigue guardada y se puede reactivar. Los demás alumnos no se tocaron.
 **Dato a tener en cuenta**: en las rutinas activas de los alumnos hay unos 76 ejercicios con nombres de un catálogo viejo (sin tildes, ej. "Russian twist"). Funcionan, pero no existen en el catálogo actual; regenerar la rutina los reemplaza.
+
+## Cambio del 4/12/2026: nombres en español y ejercicios ocultos
+- Se renombran los ejercicios para que los alumnos los entiendan (inglés guardado en `nombre_ingles`). Hecho: Activación Neuromuscular y Bloque HIT. Falta: Core, Entrada en Calor, Fuerza-Hipertrofia (de a un bloque, Mario confirma cada lista).
+- Nueva columna `activo` en `catalogo_ejercicios`: un ejercicio oculto queda guardado pero no aparece en el editor ni lo elige el generador. En Catálogo del coach hay botón Ocultar/Mostrar. Ocultos en HIT: cuerdas de batalla, arrastre de trineo, empuje de trineo.
+- Respaldo: `respaldo_20261204b_*`.
+- Duplicado a corregir: "Hip thrust con barra" y "Hip Thrust con barra".
 
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
