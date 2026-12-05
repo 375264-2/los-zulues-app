@@ -1124,6 +1124,44 @@
     });
   }
 
+  function mensajeInstalacion(nombre, link){
+    const n = (nombre||"").trim().split(" ")[0];
+    return "¡Hola " + n + "! 💪 Te paso tu rutina de LOS ZULUES TRIBU FITNESS como una app en tu celular, con el logo.\n\n" +
+      "👉 Este es tu link personal (es solo tuyo):\n" + link + "\n\n" +
+      "📲 CÓMO INSTALARLA\n\n" +
+      "*Si tenés Android:*\n" +
+      "1. Abrí el link con Chrome.\n" +
+      "2. Tocá los 3 puntitos de arriba a la derecha.\n" +
+      "3. Tocá \"Instalar app\" (o \"Agregar a pantalla principal\").\n" +
+      "4. Tocá \"Instalar\". ¡Listo! Te queda el logo en el celular.\n\n" +
+      "*Si tenés iPhone:*\n" +
+      "1. Abrí el link con Safari.\n" +
+      "2. Tocá el botón Compartir (el cuadradito con la flecha hacia arriba).\n" +
+      "3. Tocá \"Agregar a pantalla de inicio\".\n" +
+      "4. Tocá \"Agregar\". ¡Listo!\n\n" +
+      "⚠️ Si ya tenías un acceso directo anterior (el que tiene una letra grande), borralo primero y hacé estos pasos de nuevo.\n\n" +
+      "Cualquier duda me escribís. ¡Vamos Tribu! 🔥";
+  }
+
+  function enviarPorWhatsApp(id){
+    const a = alumnosPorIdGlobal[id];
+    if(!a) return;
+    const link = BASE_URL + "?id=" + a.id;
+    const texto = encodeURIComponent(mensajeInstalacion(a.nombre, link));
+    let num = (a.whatsapp || "").replace(/\D/g, "");
+    if(num && !num.startsWith("54")) num = "54" + num;
+    const url = num ? "https://wa.me/" + num + "?text=" + texto : "https://wa.me/?text=" + texto;
+    window.open(url, "_blank");
+  }
+
+  async function guardarWhatsApp(id){
+    const v = document.getElementById("edit-whatsapp-" + id).value.trim();
+    const { error } = await sb.from("alumnos").update({ whatsapp: v || null }).eq("id", id);
+    if(error){ alert("No se pudo guardar el WhatsApp."); return; }
+    if(alumnosPorIdGlobal[id]) alumnosPorIdGlobal[id].whatsapp = v || null;
+    alert("WhatsApp guardado.");
+  }
+
   async function cargarListaAlumnos(){
     const cont = document.getElementById("lista-alumnos");
     cont.textContent = "Cargando…";
@@ -1131,7 +1169,7 @@
 
     const { data: alumnos, error } = await sb
       .from("alumnos")
-      .select("id, nombre, sexo, peso, altura, edad, objetivo, nivel_actividad, lugar_entrenamiento")
+      .select("id, nombre, whatsapp, sexo, peso, altura, edad, objetivo, nivel_actividad, lugar_entrenamiento")
       .order("nombre", { ascending:true });
 
     if(error || !alumnos){
@@ -1179,6 +1217,7 @@
           </div>
           <div class="botones" id="botones-${a.id}" style="display:none;">
             <button onclick="event.stopPropagation(); navigator.clipboard.writeText('${link}'); this.textContent='Copiado';">Copiar link</button>
+            <button onclick="event.stopPropagation(); enviarPorWhatsApp('${a.id}')">Enviar por WhatsApp</button>
             <button onclick="event.stopPropagation(); togglePanelEdicion('${a.id}')">Editar</button>
             <button onclick="event.stopPropagation(); togglePanelMediciones('${a.id}')">Mediciones</button>
             <button onclick="event.stopPropagation(); togglePanelNutricion('${a.id}')">Datos nutricionales</button>
@@ -1191,6 +1230,13 @@
               <input type="text" id="edit-nombre-alumno-${a.id}" value="${a.nombre}" style="flex:1;">
               <button style="flex:0 0 auto; background:none; border:1px solid var(--accent); color:var(--accent); border-radius:8px; padding:0 14px; font-size:13px; cursor:pointer;" onclick="guardarNombreAlumno('${a.id}')">Guardar nombre</button>
             </div>
+
+            <label style="margin-top:18px;">WhatsApp del alumno</label>
+            <div style="display:flex; gap:6px;">
+              <input type="tel" id="edit-whatsapp-${a.id}" value="${a.whatsapp||''}" placeholder="Ej: 2644125445" style="flex:1;">
+              <button style="flex:0 0 auto; background:none; border:1px solid var(--accent); color:var(--accent); border-radius:8px; padding:0 14px; font-size:13px; cursor:pointer;" onclick="guardarWhatsApp('${a.id}')">Guardar</button>
+            </div>
+            <div class="sin-historial" style="margin-top:4px;">Se usa para el botón "Enviar por WhatsApp". Sin código de país: se agrega +54 automáticamente.</div>
 
             <label style="margin-top:18px;">Lugar de entrenamiento</label>
             <div style="display:flex; gap:6px;">

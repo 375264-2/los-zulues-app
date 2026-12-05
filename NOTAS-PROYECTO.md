@@ -145,3 +145,8 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 2. Hacer una sola cosa por vez.
 3. Al terminar, actualizar este archivo (qué se hizo, qué queda).
 4. Publicar los cambios en GitHub; no pedirle a Mario que suba archivos a mano.
+
+## Envío por WhatsApp (5/12)
+- Botón "Enviar por WhatsApp" en cada alumno (coach.html): abre WhatsApp con el mensaje de instalación (Android/iPhone) y el link personal `alumno.html?id=<id>`.
+- Si el alumno tiene WhatsApp cargado (Editar → WhatsApp del alumno) abre su chat (+54 automático); si no, WhatsApp pide elegir contacto.
+- Texto del mensaje: función `mensajeInstalacion` en coach.html.
