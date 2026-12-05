@@ -98,6 +98,13 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - **HIT todos los días (decidido 5/12)**: el generador agrega 1 ejercicio HIT al final de cada día (después de Hipertrofia; 3 rondas de 30 s con 15 s de pausa, cronómetro; respeta el lugar de entrenamiento y no repite en la semana). Las rutinas activas de todos los alumnos recibieron 1 HIT en los días que no tenían (respaldo `respaldo_20261205b_rutina_ejercicios`).
 - En el editor del coach, el Bloque HIT aparece siempre en cada día. Si tiene ejercicios hay un botón "Dejar el HIT en blanco"; si está vacío figura como "Bloque HIT (en blanco)" con botón "＋ Agregar ejercicio HIT". En la página del alumno un HIT vacío no se muestra.
 
+## Planes por alumno (confirmados por Mario el 5/12/2026)
+- **5 días (12)**: Camilo, Carina, Gastón, Lorena Gilabert, María del Carmen, Mario, Micaela, Naty, Ana Clara, Ailen, Catalina, Graciela.
+- **4 días (1)**: Javi Nesman (lunes, miércoles, jueves y viernes; no va los martes).
+- **3 días en gimnasio (6)**: Carina Reta, Lucrecia, Marianela, Sofía, Pauli, Majo De la vega (Carina Reta no fue nombrada de nuevo; se dejó en 3 días).
+- **3 días en casa (2)**: Yolanda y Joaquín (Joaquín pasó a lugar "Casa").
+- Los alumnos no guardan su cantidad de días: sale de la rutina activa. Si cambia, hay que regenerar la rutina con esa cantidad de días. Respaldos: `respaldo_20261205c_*` y `respaldo_20261205d_*`.
+
 ## Pendiente / a verificar
 - Mario está probando el editor nuevo y los carteles de foco durante unos días.
 - Generadores de 3, 4 y 5 días probados el 4/12 (20 rutinas de prueba cada uno, revertidas): sin errores. Las rutinas de todos los alumnos ya se regeneraron.
