@@ -150,3 +150,7 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Botón "Enviar por WhatsApp" en cada alumno (coach.html): abre WhatsApp con el mensaje de instalación (Android/iPhone) y el link personal `alumno.html?id=<id>`.
 - Si el alumno tiene WhatsApp cargado (Editar → WhatsApp del alumno) abre su chat (+54 automático); si no, WhatsApp pide elegir contacto.
 - Texto del mensaje: función `mensajeInstalacion` en coach.html.
+
+## Orden por músculo al editar (6/12)
+- Al agregar un ejercicio o cambiarlo por otro (coach.html) se llama `reordenarDiaPorMusculo`: bloques en su orden y, dentro de Fuerza, agrupado por músculo (categoria_simple + orden_musculo/10), multiarticulares antes que monoarticulares. El grupo conserva su lugar; un músculo nuevo va al final de Fuerza.
+- Las flechas de mover a mano siguen funcionando, pero se pierden en el siguiente agregar/cambiar del mismo día.

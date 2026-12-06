@@ -2327,6 +2327,7 @@
     boton.textContent = "Guardando...";
 
     const nombreEjercicio = document.getElementById("nombre-actual-" + ejercicioId).textContent.trim();
+    const nombreAnterior = fila.querySelector(".nombre-resumen").textContent.trim();
     const NOTA_AUTOMATICA = "Sin peso base cargado - definir con el coach";
 
     let pesoFinal = val("campo-peso-" + ejercicioId);
@@ -2385,6 +2386,14 @@
       const fila = document.getElementById("fila-" + ejercicioId);
       fila.querySelector(".nombre-resumen").textContent = nombreEjercicio;
       fila.querySelector(".datos-resumen").textContent = resumenTexto;
+
+      if(nombreAnterior !== nombreEjercicio){
+        const { data: info } = await sb.from("rutina_ejercicios").select("rutina_id, dia").eq("id", ejercicioId).single();
+        if(info){
+          await reordenarDiaPorMusculo(info.rutina_id, info.dia, ejercicioId);
+          await cargarEjerciciosRutina(alumnoId, info.dia);
+        }
+      }
     }
   }
 
@@ -2420,6 +2429,48 @@
     await cargarEjerciciosRutina(alumnoId, dia);
   }
 
+  // Reordena el dia: bloques en su orden y, dentro de Fuerza, agrupado por musculo (multiarticulares primero)
+  async function reordenarDiaPorMusculo(rutinaId, dia, excluirId){
+    const ORDEN_BLOQ = ["Entrada en Calor","Activacion Neuromuscular","Core","Fuerza - Hipertrofia","Bloque HIT"];
+    const catalogo = await obtenerCatalogo();
+    const infoPorNombre = {};
+    catalogo.forEach(e => { infoPorNombre[e.nombre_ejercicio] = e; });
+
+    const { data: filas } = await sb.from("rutina_ejercicios")
+      .select("id, bloque, orden, nombre_ejercicio")
+      .eq("rutina_id", rutinaId).eq("dia", dia)
+      .order("orden", { ascending:true });
+    if(!filas || filas.length === 0) return false;
+
+    const claveMusculo = f => {
+      const i = infoPorNombre[f.nombre_ejercicio];
+      return i ? (i.categoria_simple + "|" + Math.floor((i.orden_musculo || 0) / 10)) : ("otro|" + f.id);
+    };
+
+    const fuerza = filas.filter(f => f.bloque === "Fuerza - Hipertrofia");
+    const posGrupo = {};
+    fuerza.filter(f => f.id !== excluirId).forEach(f => {
+      const k = claveMusculo(f);
+      if(posGrupo[k] === undefined) posGrupo[k] = f.orden;
+    });
+    fuerza.filter(f => f.id === excluirId).forEach(f => {
+      const k = claveMusculo(f);
+      if(posGrupo[k] === undefined) posGrupo[k] = f.orden;
+    });
+    const rankArt = f => { const i = infoPorNombre[f.nombre_ejercicio]; return (i && i.articulacion === "Mono") ? 1 : 0; };
+    fuerza.sort((a,b) => (posGrupo[claveMusculo(a)] - posGrupo[claveMusculo(b)]) || (rankArt(a) - rankArt(b)) || (a.orden - b.orden));
+
+    const resto = bl => filas.filter(f => f.bloque === bl);
+    let secuencia = [];
+    ORDEN_BLOQ.forEach(bl => { secuencia = secuencia.concat(bl === "Fuerza - Hipertrofia" ? fuerza : resto(bl)); });
+    filas.filter(f => !ORDEN_BLOQ.includes(f.bloque)).forEach(f => secuencia.push(f));
+
+    const cambios = [];
+    secuencia.forEach((f, i) => { if(f.orden !== i + 1) cambios.push(sb.from("rutina_ejercicios").update({ orden: i + 1 }).eq("id", f.id)); });
+    await Promise.all(cambios);
+    return cambios.length > 0;
+  }
+
   async function agregarFilaEjercicio(rutinaId, dia, nombreDia, bloque, nombreEjercicio, alumnoId, datos){
     const rutina = rutinaPorAlumnoGlobal[alumnoId];
     const rir = rutina ? rutina.rir_objetivo : 4;
@@ -2443,7 +2494,7 @@
     const repsMax = (datos && datos.repsMax != null) ? datos.repsMax : (bloque === "Fuerza - Hipertrofia" ? 10 : 12);
     const pesoKg = (datos && datos.peso != null) ? datos.peso : null;
 
-    const { error } = await sb.from("rutina_ejercicios").insert({
+    const { data: nuevaFila, error } = await sb.from("rutina_ejercicios").insert({
       rutina_id: rutinaId,
       dia: dia,
       nombre_dia: nombreDia,
@@ -2458,12 +2509,13 @@
       peso_kg: pesoKg,
       usa_cronometro: usaCrono,
       duracion_trabajo_seg: usaCrono ? 30 : null
-    });
+    }).select("id").single();
 
     if(error){
       alert("Error agregando el ejercicio: " + error.message);
       return;
     }
+    await reordenarDiaPorMusculo(rutinaId, dia, nuevaFila ? nuevaFila.id : null);
     await cargarEjerciciosRutina(alumnoId, dia);
   }
 
