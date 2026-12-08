@@ -607,6 +607,7 @@
           <option value="Activacion Neuromuscular">Activación Neuromuscular</option>
           <option value="Fuerza - Hipertrofia" selected>Fuerza - Hipertrofia</option>
           <option value="Core">Core</option>
+          <option value="Aeróbico">Aeróbico</option>
           <option value="Bloque HIT">Bloque HIT</option>
         </select>
 
@@ -649,7 +650,8 @@
               <option value="Entrada en Calor">Entrada en Calor</option>
               <option value="Activacion Neuromuscular">Activación Neuromuscular / Core</option>
               <option value="Fuerza - Hipertrofia" selected>Fuerza - Hipertrofia</option>
-              <option value="Bloque HIT">Bloque HIT</option>
+              <option value="Aeróbico">Aeróbico</option>
+          <option value="Bloque HIT">Bloque HIT</option>
             </select>
             <div class="grid-botones-cmp" id="cmpA-grupos"></div>
             <div class="lista-cmp" id="cmpA-lista" style="display:none;"></div>
@@ -996,10 +998,10 @@
       porBloque[e.bloque].push(e);
     });
 
-    const ORDEN_CAT = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
+    const ORDEN_CAT = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo", "Aeróbico"];
     const posCat = e => { const i = ORDEN_CAT.indexOf(e.categoria_simple); return i < 0 ? 99 : i; };
     Object.keys(porBloque).forEach(b => porBloque[b].sort((x, y) => posCat(x) - posCat(y) || (x.orden_musculo||0) - (y.orden_musculo||0) || x.nombre_ejercicio.localeCompare(y.nombre_ejercicio, "es")));
-    const ORDEN = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Bloque HIT"];
+    const ORDEN = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Aeróbico", "Bloque HIT"];
     const ordenBloques = ORDEN.filter(b => porBloque[b]);
     Object.keys(porBloque).forEach(b => { if(!ordenBloques.includes(b)) ordenBloques.push(b); });
 
@@ -1792,7 +1794,7 @@
     return (FOCO_POR_PLAN[cantidadDias] || {})[nombreDia] || "";
   }
 
-  const ORDEN_BLOQUES_EDITOR = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Bloque HIT"];
+  const ORDEN_BLOQUES_EDITOR = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Aeróbico", "Bloque HIT"];
 
   async function obtenerCatalogo(){
     if(catalogoEjerciciosCache) return catalogoEjerciciosCache;
@@ -1869,7 +1871,7 @@
     const filtrados = catalogoFiltradoPorBloque(catalogo, bloque, lugar);
     contextoAgregarPorContenedor[contId] = { filtrados, rutinaId, dia, nombreDia, bloque, alumnoId, pesoBasePorEjercicio: pesoBasePorEjercicio || {} };
 
-    const ORDEN_GRUPOS_SIMPLES = ["Suave", "Intenso", "Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
+    const ORDEN_GRUPOS_SIMPLES = ["Suave", "Intenso", "Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo", "Aeróbico"];
     const grupos = [...new Set(filtrados.map(e => grupoCatalogo(e)))]
       .sort((a,b) => ORDEN_GRUPOS_SIMPLES.indexOf(a) - ORDEN_GRUPOS_SIMPLES.indexOf(b));
 
@@ -1899,7 +1901,7 @@
     const filtrados = catalogoFiltradoPorBloque(catalogo, bloque, lugar);
     contextoCambiarEjercicio[ejercicioId] = { filtrados };
 
-    const ORDEN_GRUPOS_SIMPLES = ["Suave", "Intenso", "Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo"];
+    const ORDEN_GRUPOS_SIMPLES = ["Suave", "Intenso", "Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Core", "Cuerpo Completo", "Aeróbico"];
     const grupos = [...new Set(filtrados.map(e => grupoCatalogo(e)))]
       .sort((a,b) => ORDEN_GRUPOS_SIMPLES.indexOf(a) - ORDEN_GRUPOS_SIMPLES.indexOf(b));
 
@@ -2212,6 +2214,7 @@
       ordenBloques.forEach(bloque => {
         const lista = bloques[bloque] || [];
         if(lista.length === 0 && bloque !== "Bloque HIT") return;
+        if(lista.length === 0 && (bloques["Aeróbico"] || []).length > 0) return;
         if(lista.length === 0){
           // El HIT figura todos los días aunque esté en blanco; el coach decide si agrega ejercicios
           const idxHit = ordenBloques.indexOf("Bloque HIT");
@@ -2431,7 +2434,7 @@
 
   // Reordena el dia: bloques en su orden y, dentro de Fuerza, agrupado por musculo (multiarticulares primero)
   async function reordenarDiaPorMusculo(rutinaId, dia, excluirId){
-    const ORDEN_BLOQ = ["Entrada en Calor","Activacion Neuromuscular","Core","Fuerza - Hipertrofia","Bloque HIT"];
+    const ORDEN_BLOQ = ["Entrada en Calor","Activacion Neuromuscular","Core","Fuerza - Hipertrofia","Aeróbico","Bloque HIT"];
     const catalogo = await obtenerCatalogo();
     const infoPorNombre = {};
     catalogo.forEach(e => { infoPorNombre[e.nombre_ejercicio] = e; });

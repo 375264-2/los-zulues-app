@@ -344,7 +344,7 @@
   let pesoAlumnoGlobal = null;
   let ejerciciosPorDiaGlobal = {};
 
-  const ORDEN_BLOQUES = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Bloque HIT"];
+  const ORDEN_BLOQUES = ["Entrada en Calor", "Activacion Neuromuscular", "Core", "Fuerza - Hipertrofia", "Aeróbico", "Bloque HIT"];
 
   function tipoBadge(tipo){
     const t = (tipo||"").toUpperCase();
@@ -500,6 +500,23 @@
         panel.insertAdjacentHTML("beforeend", `<div class="bloque-titulo">${bloque}</div>`);
         bloquesDelDia[bloque].forEach(ej => {
           const badge = tipoBadge(ej.tipo);
+
+          if(ej.bloque === "Aeróbico"){
+            const minutos = ej.duracion_trabajo_seg ? Math.round(ej.duracion_trabajo_seg / 60) : null;
+            panel.insertAdjacentHTML("beforeend", `
+              <div class="ejercicio" id="ej-${ej.id}">
+                <input type="checkbox" class="chk" onchange="toggleHecho('${ej.id}')">
+                <div class="cuerpo">
+                  <div class="fila-top">
+                    <div class="nombre">${ej.nombre_ejercicio}</div>
+                  </div>
+                  ${minutos ? `<div class="datos"><span>Aprox. <span class="num">${minutos}</span> min</span></div>` : ""}
+                  ${ej.notas ? `<div class="notas">${ej.notas}</div>` : ""}
+                </div>
+              </div>
+            `);
+            return;
+          }
 
           if(ej.usa_cronometro){
             panel.insertAdjacentHTML("beforeend", `
@@ -686,6 +703,7 @@
     "Activacion Neuromuscular": 6,
     "Fuerza - Hipertrofia": 5,
     "Core": 3.5,
+    "Aeróbico": 5,
     "Bloque HIT": 8
   };
 
@@ -696,7 +714,9 @@
 
     ejerciciosDelDia.forEach(ej => {
       let segundosEjercicio;
-      if(ej.usa_cronometro){
+      if(ej.bloque === "Aeróbico"){
+        segundosEjercicio = ej.duracion_trabajo_seg || 900;
+      } else if(ej.usa_cronometro){
         const trabajo = ej.duracion_trabajo_seg || 30;
         const descanso = ej.descanso_seg || 20;
         segundosEjercicio = (ej.series || 1) * (trabajo + descanso);

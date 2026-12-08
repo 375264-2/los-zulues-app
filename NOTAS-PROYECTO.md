@@ -154,3 +154,9 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 ## Orden por músculo al editar (6/12)
 - Al agregar un ejercicio o cambiarlo por otro (coach.html) se llama `reordenarDiaPorMusculo`: bloques en su orden y, dentro de Fuerza, agrupado por músculo (categoria_simple + orden_musculo/10), multiarticulares antes que monoarticulares. El grupo conserva su lugar; un músculo nuevo va al final de Fuerza.
 - Las flechas de mover a mano siguen funcionando, pero se pierden en el siguiente agregar/cambiar del mismo día.
+
+## Aeróbico en plan de 5 días (8/12)
+- Nuevo bloque "Aeróbico" (catálogo: 8 ejercicios, Gimnasio) entre Fuerza y HIT. En el plan de 5 días reemplaza al Bloque HIT (los planes de 3 y 4 días siguen con HIT).
+- Por día: Lun bici suave 15-20 min; Mar cinta con inclinación o elíptico Zona 2 35-45; Mié opcional 15 min suaves / 8.000-10.000 pasos; Jue elíptico o bici Zona 2 35-45 (HIIT corto disponible en el catálogo para cambiar); Vie bici o elíptico Zona 2 suave 20-25.
+- Generador `generar_rutina_semanal` actualizado; las 12 rutinas activas de 5 días se convirtieron (HIT → aeróbico). Respaldo: `respaldo_20261208a_rutina_ejercicios`.
+- alumno.html: tarjeta sin series/reps, muestra minutos aprox. y notas; cuenta en la estimación de la sesión.
