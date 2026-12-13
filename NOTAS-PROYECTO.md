@@ -160,3 +160,9 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Por día: Lun bici suave 15-20 min; Mar cinta con inclinación o elíptico Zona 2 35-45; Mié opcional 15 min suaves / 8.000-10.000 pasos; Jue elíptico o bici Zona 2 35-45 (HIIT corto disponible en el catálogo para cambiar); Vie bici o elíptico Zona 2 suave 20-25.
 - Generador `generar_rutina_semanal` actualizado; las 12 rutinas activas de 5 días se convirtieron (HIT → aeróbico). Respaldo: `respaldo_20261208a_rutina_ejercicios`.
 - alumno.html: tarjeta sin series/reps, muestra minutos aprox. y notas; cuenta en la estimación de la sesión.
+
+## Coach virtual con IA (12/12)
+- Edge Function `coach-ia` (Supabase, verify_jwt=false): recibe {alumno_id, mensaje}, valida que el alumno exista y tenga `ia_activa`, arma contexto (ficha + rutina activa + últimos 12 mensajes), llama a la API de Anthropic y guarda en `ia_mensajes`. Límite 30 mensajes/24 h por alumno. Modelo por defecto `claude-haiku-5-5` (secret opcional `IA_MODEL`). Secret obligatorio: `ANTHROPIC_API_KEY`.
+- Reglas del coach: español rioplatense, breve, sin diagnósticos; ante dolor/lesión responde con [ALERTA] (se guarda `alerta=true` y se marca en rojo en el panel).
+- DB: `alumnos.ia_activa` (default false), tabla `ia_mensajes` (RLS: lectura anon para el panel; escritura solo la función).
+- alumno.html: botón flotante "Coach virtual" solo si `ia_activa`. coach.html: botón "Coach virtual" en cada alumno con interruptor y conversación.

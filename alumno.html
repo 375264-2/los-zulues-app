@@ -262,6 +262,21 @@
     font-size:15px;
   }
   .sin-evolucion{ color:var(--text-dim); font-size:13px; margin-top:10px; }
+
+  /* Coach virtual */
+  #ia-fab{ position:fixed; right:16px; bottom:16px; z-index:50; display:none; background:var(--accent); color:#fff; border:none; border-radius:28px; padding:13px 18px; font-size:15px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer; }
+  #ia-panel{ position:fixed; inset:0; z-index:60; display:none; background:var(--bg); flex-direction:column; }
+  #ia-panel .ia-cab{ display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:var(--accent); color:#fff; font-weight:700; }
+  #ia-panel .ia-cab button{ background:none; border:none; color:#fff; font-size:22px; cursor:pointer; }
+  #ia-msgs{ flex:1; overflow-y:auto; padding:14px 14px 8px; display:flex; flex-direction:column; gap:10px; }
+  .ia-m{ max-width:85%; padding:10px 13px; border-radius:14px; font-size:15px; line-height:1.45; white-space:pre-wrap; }
+  .ia-m.yo{ align-self:flex-end; background:var(--accent-vivid); color:var(--text); border-bottom-right-radius:4px; }
+  .ia-m.ia{ align-self:flex-start; background:#fff; color:var(--text); border-bottom-left-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .ia-aviso{ font-size:12px; color:var(--text-dim); text-align:center; padding:4px 14px; }
+  #ia-form{ display:flex; gap:8px; padding:10px 12px 14px; background:var(--bg-card); }
+  #ia-form input{ flex:1; padding:12px; border-radius:20px; border:1px solid var(--accent); font-size:16px; background:#fff; }
+  #ia-form button{ background:var(--accent); color:#fff; border:none; border-radius:20px; padding:0 18px; font-size:15px; font-weight:600; cursor:pointer; }
+  #ia-form button:disabled{ opacity:.5; }
 </style>
 <meta name="theme-color" content="#1a1d15">
 <meta name="apple-mobile-web-app-title" content="Mi rutina">
@@ -335,6 +350,17 @@
 <footer>Deslizá para marcar cada ejercicio como hecho.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<button id="ia-fab" onclick="abrirCoachIA()">💬 Coach virtual</button>
+<div id="ia-panel">
+  <div class="ia-cab"><span>💬 Coach virtual · Los Zulues</span><button onclick="cerrarCoachIA()">✕</button></div>
+  <div id="ia-msgs"></div>
+  <div class="ia-aviso">Es una IA: no reemplaza a tu coach ni a un médico. Si algo te duele, parate y avisale a Mario.</div>
+  <form id="ia-form" onsubmit="enviarCoachIA(event)">
+    <input type="text" id="ia-input" maxlength="1000" placeholder="Escribí tu pregunta…" autocomplete="off">
+    <button type="submit" id="ia-enviar">Enviar</button>
+  </form>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 <script>
   const SUPABASE_URL = "https://yrwbhzfbcomwojplrfrb.supabase.co";
@@ -385,6 +411,7 @@
     alumnoIdGlobal = alumnoId;
     document.getElementById("nombre-alumno").textContent = alumno.nombre;
     cargarEvolucion(alumnoId);
+    iniciarCoachIA(alumnoId);
     document.getElementById("link-comidas").href = "comidas.html?id=" + alumnoId;
 
     const { data: rutina, error: errRutina } = await sb
@@ -689,6 +716,64 @@
     document.getElementById("panel-crono-" + idEjercicio).style.display = "none";
     document.getElementById("btn-crono-" + idEjercicio).style.display = "block";
   };
+
+  // ================== COACH VIRTUAL ==================
+  let iaHistorialCargado = false;
+  function iaAgregar(texto, clase){
+    const cont = document.getElementById("ia-msgs");
+    const d = document.createElement("div");
+    d.className = "ia-m " + clase;
+    d.textContent = texto;
+    cont.appendChild(d);
+    cont.scrollTop = cont.scrollHeight;
+    return d;
+  }
+  async function iniciarCoachIA(alumnoId){
+    try{
+      const { data } = await sb.from("alumnos").select("ia_activa, nombre").eq("id", alumnoId).single();
+      if(data && data.ia_activa){
+        document.getElementById("ia-fab").style.display = "block";
+      }
+    }catch(e){}
+  }
+  async function abrirCoachIA(){
+    document.getElementById("ia-panel").style.display = "flex";
+    if(!iaHistorialCargado){
+      iaHistorialCargado = true;
+      const { data } = await sb.from("ia_mensajes").select("rol, contenido").eq("alumno_id", alumnoIdGlobal).order("creado_en", { ascending:false }).limit(30);
+      const nombre = document.getElementById("nombre-alumno").textContent.split(" ")[0];
+      if(!data || data.length === 0){
+        iaAgregar("¡Hola " + nombre + "! Soy el coach virtual de Los Zulues. Puedo explicarte tus ejercicios, ayudarte con dudas de tu rutina y darte ideas para comer y entrenar mejor. ¿En qué te ayudo?", "ia");
+      } else {
+        data.reverse().forEach(m => iaAgregar(m.contenido, m.rol === "alumno" ? "yo" : "ia"));
+      }
+    }
+    setTimeout(() => document.getElementById("ia-input").focus(), 100);
+  }
+  function cerrarCoachIA(){ document.getElementById("ia-panel").style.display = "none"; }
+  async function enviarCoachIA(ev){
+    ev.preventDefault();
+    const input = document.getElementById("ia-input");
+    const texto = input.value.trim();
+    if(!texto) return;
+    const btn = document.getElementById("ia-enviar");
+    btn.disabled = true; input.value = "";
+    iaAgregar(texto, "yo");
+    const espera = iaAgregar("Escribiendo…", "ia");
+    try{
+      const r = await fetch(SUPABASE_URL + "/functions/v1/coach-ia", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "apikey":SUPABASE_KEY, "Authorization":"Bearer " + SUPABASE_KEY },
+        body: JSON.stringify({ alumno_id: alumnoIdGlobal, mensaje: texto })
+      });
+      const j = await r.json();
+      espera.textContent = j.respuesta || j.error || "No pude responder ahora. Probá de nuevo.";
+    }catch(e){
+      espera.textContent = "No hay conexión. Probá de nuevo en un rato.";
+    }
+    btn.disabled = false;
+    document.getElementById("ia-msgs").scrollTop = 1e9;
+  }
 
   function hoyISO(){
     const d = new Date();

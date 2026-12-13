@@ -1171,7 +1171,7 @@
 
     const { data: alumnos, error } = await sb
       .from("alumnos")
-      .select("id, nombre, whatsapp, sexo, peso, altura, edad, objetivo, nivel_actividad, lugar_entrenamiento")
+      .select("id, nombre, whatsapp, ia_activa, sexo, peso, altura, edad, objetivo, nivel_actividad, lugar_entrenamiento")
       .order("nombre", { ascending:true });
 
     if(error || !alumnos){
@@ -1224,6 +1224,7 @@
             <button onclick="event.stopPropagation(); togglePanelMediciones('${a.id}')">Mediciones</button>
             <button onclick="event.stopPropagation(); togglePanelNutricion('${a.id}')">Datos nutricionales</button>
             <button onclick="event.stopPropagation(); togglePanelEjercicios('${a.id}')">Ejercicios</button>
+            <button onclick="event.stopPropagation(); togglePanelIA('${a.id}')">Coach virtual ${a.ia_activa ? "🟢" : "⚪"}</button>
           </div>
 
           <div class="panel-edicion" id="edicion-${a.id}">
@@ -1333,6 +1334,15 @@
             <div id="sesiones-${a.id}" class="sin-historial">Cargando…</div>
           </div>
 
+          <div class="panel-edicion" id="ia-${a.id}">
+            <label style="display:flex; align-items:center; gap:10px; margin-top:0;">
+              <input type="checkbox" id="ia-activa-${a.id}" ${a.ia_activa ? "checked" : ""} onchange="guardarIAActiva('${a.id}')" style="width:auto;">
+              Coach virtual activado para este alumno
+            </label>
+            <div class="sin-historial" style="margin-top:4px;">Si lo activás, el alumno ve un botón "Coach virtual" en su página. Máximo 30 mensajes por día.</div>
+            <div id="ia-chat-${a.id}" style="margin-top:12px;"></div>
+          </div>
+
           <div class="panel-edicion" id="nutricion-${a.id}">
             <div class="fila-2">
               <div>
@@ -1375,6 +1385,32 @@
         </div>
       `);
     });
+  }
+
+  function togglePanelIA(alumnoId){
+    const panel = document.getElementById("ia-" + alumnoId);
+    const abrir = panel.style.display !== "block";
+    panel.style.display = abrir ? "block" : "none";
+    if(abrir) cargarConversacionIA(alumnoId);
+  }
+
+  async function guardarIAActiva(alumnoId){
+    const activo = document.getElementById("ia-activa-" + alumnoId).checked;
+    const { error } = await sb.from("alumnos").update({ ia_activa: activo }).eq("id", alumnoId);
+    if(error){ alert("No se pudo guardar."); document.getElementById("ia-activa-" + alumnoId).checked = !activo; return; }
+    if(alumnosPorIdGlobal[alumnoId]) alumnosPorIdGlobal[alumnoId].ia_activa = activo;
+  }
+
+  async function cargarConversacionIA(alumnoId){
+    const cont = document.getElementById("ia-chat-" + alumnoId);
+    cont.innerHTML = '<div class="sin-historial">Cargando conversación…</div>';
+    const { data } = await sb.from("ia_mensajes").select("rol, contenido, alerta, creado_en").eq("alumno_id", alumnoId).order("creado_en", { ascending:false }).limit(40);
+    if(!data || data.length === 0){ cont.innerHTML = '<div class="sin-historial">Todavía no hay conversaciones.</div>'; return; }
+    const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+    cont.innerHTML = '<div style="font-weight:600; margin-bottom:6px;">Conversación (más nuevo arriba)</div>' + data.map(m => {
+      const f = new Date(m.creado_en).toLocaleString("es-AR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+      return `<div style="margin:6px 0; padding:8px 10px; border-radius:8px; background:${m.rol==="alumno" ? "rgba(201,226,101,.35)" : "#fff"}; border:1px solid ${m.alerta ? "#c0392b" : "rgba(0,0,0,.08)"}; font-size:13px; white-space:pre-wrap;">${m.alerta ? "⚠️ <b>ALERTA</b> · " : ""}<b>${m.rol==="alumno" ? "Alumno" : "Coach virtual"}</b> · ${f}\n${esc(m.contenido)}</div>`;
+    }).join("");
   }
 
   function togglePanelNutricion(alumnoId){
