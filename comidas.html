@@ -255,7 +255,7 @@
     </div>
 
     <div class="lista-hoy">
-      <h2>Hoy registraste</h2>
+      <h2 id="titulo-hoy">Hoy registraste</h2>
       <div id="lista-comidas-hoy"></div>
     </div>
   </div>
@@ -328,6 +328,11 @@
   }
 
   async function actualizarResumenYLista(){
+    const tituloHoy = document.getElementById("titulo-hoy");
+    if(tituloHoy){
+      const h = hoyISO();
+      tituloHoy.textContent = "Hoy, " + DIAS_NOMBRE[diaDeFecha(h)] + " " + formatFechaCortaAR(h) + " · lo que registraste";
+    }
     const { data: comidasHoy } = await sb
       .from("comidas")
       .select("*")
@@ -364,7 +369,7 @@
 
     const contLista = document.getElementById("lista-comidas-hoy");
     if(lista.length === 0){
-      contLista.innerHTML = `<div class="sin-comidas">Todavía no registraste ninguna comida hoy.</div>`;
+      contLista.innerHTML = `<div class="sin-comidas">Todavía no registraste ninguna comida hoy. Lo que cargues acá se guarda en la fecha de hoy.</div>`;
       return;
     }
     contLista.innerHTML = lista.map(c => `
@@ -516,6 +521,13 @@
     }
   }
 
+  const DIAS_NOMBRE = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const DIAS_CORTO = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  function diaDeFecha(fechaISO){
+    const [a,m,d] = fechaISO.split("-").map(Number);
+    return new Date(a, m - 1, d).getDay();
+  }
+
   function formatFechaCortaAR(fechaISO){
     const [, mes, dia] = fechaISO.split("-");
     return `${dia}/${mes}`;
@@ -558,7 +570,7 @@
     graficoSemanal = new Chart(ctx, {
       type: "bar",
       data: {
-        labels: dias.map(d => formatFechaCortaAR(d.fecha)),
+        labels: dias.map(d => DIAS_CORTO[diaDeFecha(d.fecha)] + " " + formatFechaCortaAR(d.fecha)),
         datasets: [
           {
             label: "Proteína (g)",
@@ -596,7 +608,7 @@
       return `
         <div class="dia-semanal">
           <div class="dia-semanal-cabecera" onclick="document.getElementById('${idDetalle}').classList.toggle('abierto')">
-            <span class="dia-semanal-fecha">${formatFechaCortaAR(d.fecha)}</span>
+            <span class="dia-semanal-fecha">${DIAS_CORTO[diaDeFecha(d.fecha)]} ${formatFechaCortaAR(d.fecha)}</span>
             <span class="dia-semanal-totales num">${Math.round(d.calorias)} kcal · ${Math.round(d.proteinas)}g prot${cumplio ? " ✓" : ""}</span>
           </div>
           <div class="dia-semanal-detalle" id="${idDetalle}">

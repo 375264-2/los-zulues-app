@@ -166,3 +166,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - Reglas del coach: español rioplatense, breve, sin diagnósticos; ante dolor/lesión responde con [ALERTA] (se guarda `alerta=true` y se marca en rojo en el panel).
 - DB: `alumnos.ia_activa` (default false), tabla `ia_mensajes` (RLS: lectura anon para el panel; escritura solo la función).
 - alumno.html: botón flotante "Coach virtual" solo si `ia_activa`. coach.html: botón "Coach virtual" en cada alumno con interruptor y conversación.
+
+## Comidas: fecha visible (16/12)
+- comidas.html: título "Hoy, miércoles 16/12", resumen semanal y gráfico con nombre del día (Mié 16/12). Motivo: alumnos creían que las comidas se repetían entre los días de la rutina (la pantalla de comidas es por fecha, no por día de entrenamiento). Datos revisados: sin duplicados.
