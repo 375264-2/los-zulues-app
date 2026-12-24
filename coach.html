@@ -982,7 +982,7 @@
 
     const { data, error } = await sb
       .from("catalogo_ejercicios")
-      .select("id, nombre_ejercicio, bloque, zona_corporal, activo, categoria_simple, orden_musculo")
+      .select("id, nombre_ejercicio, bloque, zona_corporal, activo, categoria_simple, orden_musculo, video_url")
       .order("bloque")
       .order("orden_musculo")
       .order("nombre_ejercicio");
@@ -1013,7 +1013,7 @@
         html += `
           <div class="fila-catalogo">
             <div>
-              <div class="nombre-catalogo" style="${e.activo===false?'opacity:.5':''}">${e.nombre_ejercicio}${e.activo===false?' (oculto)':''}</div>
+              <div class="nombre-catalogo" style="${e.activo===false?'opacity:.5':''}">${e.nombre_ejercicio}${e.activo===false?' (oculto)':''}${e.video_url?' 🎬':''}</div>
               <div class="zona-catalogo">${e.zona_corporal || ""}</div>
             </div>
             <div style="display:flex;gap:6px">

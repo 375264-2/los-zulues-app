@@ -277,6 +277,14 @@
   #ia-form input{ flex:1; padding:12px; border-radius:20px; border:1px solid var(--accent); font-size:16px; background:#fff; }
   #ia-form button{ background:var(--accent); color:#fff; border:none; border-radius:20px; padding:0 18px; font-size:15px; font-weight:600; cursor:pointer; }
   #ia-form button:disabled{ opacity:.5; }
+
+  /* Videos de ejercicios */
+  .btn-video{ margin-top:8px; background:none; border:1px solid var(--accent); color:var(--accent); border-radius:18px; padding:7px 14px; font-size:14px; font-weight:600; cursor:pointer; }
+  #video-modal{ position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; flex-direction:column; padding:12px; }
+  #video-modal .vm-caja{ position:relative; width:100%; max-width:380px; }
+  #video-modal video{ width:100%; max-height:82vh; border-radius:14px; background:#121814; display:block; }
+  #video-modal .vm-cerrar{ position:absolute; top:-14px; right:-6px; width:38px; height:38px; border-radius:50%; border:none; background:#fff; color:#1a1d15; font-size:20px; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  #video-modal .vm-nombre{ color:#fff; font-size:15px; text-align:center; margin-bottom:10px; font-weight:600; }
 </style>
 <meta name="theme-color" content="#1a1d15">
 <meta name="apple-mobile-web-app-title" content="Mi rutina">
@@ -351,6 +359,14 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
+
+<div id="video-modal" onclick="cerrarVideo()">
+  <div class="vm-nombre" id="vm-nombre"></div>
+  <div class="vm-caja" onclick="event.stopPropagation()">
+    <button class="vm-cerrar" onclick="cerrarVideo()" aria-label="Cerrar">✕</button>
+    <video id="vm-video" loop muted playsinline controls></video>
+  </div>
+</div>
 <button id="ia-fab" onclick="abrirCoachIA()">💬 Coach virtual</button>
 <div id="ia-panel">
   <div class="ia-cab"><span>💬 Coach virtual · Los Zulues</span><button onclick="cerrarCoachIA()">✕</button></div>
@@ -412,6 +428,10 @@
     document.getElementById("nombre-alumno").textContent = alumno.nombre;
     cargarEvolucion(alumnoId);
     iniciarCoachIA(alumnoId);
+    try{
+      const { data: vids } = await sb.from("catalogo_ejercicios").select("nombre_ejercicio, video_url").not("video_url","is",null);
+      (vids || []).forEach(v => { videosPorEjercicio[v.nombre_ejercicio] = v.video_url; });
+    }catch(e){}
     document.getElementById("link-comidas").href = "comidas.html?id=" + alumnoId;
 
     const { data: rutina, error: errRutina } = await sb
@@ -593,6 +613,7 @@
                   <span><span class="num">${ej.descanso_seg ?? "-"}</span>s desc.</span>
                 </div>
                 ${ej.notas ? `<div class="notas">${ej.notas}</div>` : ""}
+                ${botonVideo(ej.nombre_ejercicio)}
               </div>
             </div>
           `);
@@ -774,6 +795,26 @@
     btn.disabled = false;
     document.getElementById("ia-msgs").scrollTop = 1e9;
   }
+
+  // ================== VIDEOS DE EJERCICIOS ==================
+  let videosPorEjercicio = {};
+  function botonVideo(nombre){
+    const url = videosPorEjercicio[nombre];
+    if(!url) return "";
+    return `<button type="button" class="btn-video" onclick="abrirVideo(this.dataset.url, this.dataset.nombre)" data-url="${url}" data-nombre="${nombre.replace(/"/g,"&quot;")}">▶ Ver cómo se hace</button>`;
+  }
+  window.abrirVideo = function(url, nombre){
+    const v = document.getElementById("vm-video");
+    document.getElementById("vm-nombre").textContent = nombre;
+    v.src = url; v.currentTime = 0;
+    document.getElementById("video-modal").style.display = "flex";
+    const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{});
+  };
+  window.cerrarVideo = function(){
+    const v = document.getElementById("vm-video");
+    v.pause(); v.removeAttribute("src"); v.load();
+    document.getElementById("video-modal").style.display = "none";
+  };
 
   function hoyISO(){
     const d = new Date();

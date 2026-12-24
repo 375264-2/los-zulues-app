@@ -169,3 +169,9 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ## Comidas: fecha visible (16/12)
 - comidas.html: título "Hoy, miércoles 16/12", resumen semanal y gráfico con nombre del día (Mié 16/12). Motivo: alumnos creían que las comidas se repetían entre los días de la rutina (la pantalla de comidas es por fecha, no por día de entrenamiento). Datos revisados: sin duplicados.
+
+## Videos de ejercicios (23/12)
+- Columna `catalogo_ejercicios.video_url` (ruta relativa, ej. `videos/jalon-al-pecho.mp4`). Archivos en la carpeta `videos/` del repo (GitHub Pages).
+- alumno.html: botón "▶ Ver cómo se hace" en la tarjeta del ejercicio si tiene video; abre un modal con el video en loop (muted, playsinline). No aparece si no hay video.
+- coach.html: en la lista del catálogo, 🎬 junto al nombre si el ejercicio tiene video.
+- Videos generados con Python/PIL + ffmpeg (2D, persona sentada, 15 s, 720x1280): prensa de piernas 70°, jalón al pecho agarre ancho, press de pecho en máquina, extensión de cuádriceps en máquina, remo sentado en máquina con apoyo de pecho. Para agregar uno: copiar el mp4 a `videos/` y hacer UPDATE de `video_url` en el catálogo.
