@@ -178,3 +178,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ### Video Press plano Smith (27/12)
 - videos/press-banca-smith.mp4 (3D vista 3/4, aprobado por Mario) asignado a "Press plano en máquina guiada (Smith)".
+
+### Video Remo sentado en polea (27/12)
+- videos/remo-sentado-polea.mp4 (3D vista 3/4, aprobado por Mario) asignado al ejercicio de remo sentado en polea.
