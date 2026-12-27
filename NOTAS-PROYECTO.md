@@ -175,3 +175,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 - alumno.html: botón "▶ Ver cómo se hace" en la tarjeta del ejercicio si tiene video; abre un modal con el video en loop (muted, playsinline). No aparece si no hay video.
 - coach.html: en la lista del catálogo, 🎬 junto al nombre si el ejercicio tiene video.
 - Videos generados con Python/PIL + ffmpeg (2D, persona sentada, 15 s, 720x1280): prensa de piernas 70°, jalón al pecho agarre ancho, press de pecho en máquina, extensión de cuádriceps en máquina, remo sentado en máquina con apoyo de pecho. Para agregar uno: copiar el mp4 a `videos/` y hacer UPDATE de `video_url` en el catálogo.
+
+### Video Press plano Smith (27/12)
+- videos/press-banca-smith.mp4 (3D vista 3/4, aprobado por Mario) asignado a "Press plano en máquina guiada (Smith)".
