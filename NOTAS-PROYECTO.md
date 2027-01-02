@@ -190,3 +190,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ### Video Aperturas invertidas (01/01/2027)
 - videos/aperturas-invertidas.mp4 (3D vista desde atrás, aprobado por Mario) asignado a "Aperturas invertidas en máquina (Pec Deck o contractor)".
+
+### Video Prensa de piernas 45° (01/01/2027)
+- videos/prensa-de-piernas-45.mp4 (3D, persona sentada, plataforma a 45°, aprobado por Mario) asignado a "Prensa de piernas 45°". Pendiente opcional: versión 70°.
