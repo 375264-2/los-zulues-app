@@ -193,3 +193,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ### Video Prensa de piernas 45° (01/01/2027)
 - videos/prensa-de-piernas-45.mp4 (3D, persona sentada, plataforma a 45°, aprobado por Mario) asignado a "Prensa de piernas 45°". Pendiente opcional: versión 70°.
+
+### Video Prensa de piernas 70° (01/01/2027)
+- videos/prensa-de-piernas-70.mp4 (3D, aprobado por Mario) asignado a "Prensa de piernas 70°".
