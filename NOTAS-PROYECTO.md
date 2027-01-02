@@ -196,3 +196,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ### Video Prensa de piernas 70° (01/01/2027)
 - videos/prensa-de-piernas-70.mp4 (3D, aprobado por Mario) asignado a "Prensa de piernas 70°".
+
+### Video Press de pecho en máquina (01/01/2027)
+- videos/press-de-pecho-maquina.mp4 (3D, rehecho y aprobado por Mario) asignado a "Press de pecho en máquina" (reemplaza el 2D anterior, que se había desactivado).
