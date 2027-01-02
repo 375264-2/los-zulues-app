@@ -184,3 +184,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ### Video Curl de isquiotibiales sentado (01/01/2027)
 - videos/curl-isquiotibiales-sentado.mp4 (3D, aprobado por Mario) asignado a "Curl de isquiotibiales sentado en máquina".
+
+### Video Pec deck (01/01/2027)
+- videos/pec-deck.mp4 (3D, aprobado por Mario) asignado a "Aperturas en máquina (Pec Deck o mariposa)".
