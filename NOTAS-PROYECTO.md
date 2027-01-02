@@ -187,3 +187,6 @@ Debajo del nombre de cada día se muestra el foco (en `coach.html` y `alumno.htm
 
 ### Video Pec deck (01/01/2027)
 - videos/pec-deck.mp4 (3D, aprobado por Mario) asignado a "Aperturas en máquina (Pec Deck o mariposa)".
+
+### Video Aperturas invertidas (01/01/2027)
+- videos/aperturas-invertidas.mp4 (3D vista desde atrás, aprobado por Mario) asignado a "Aperturas invertidas en máquina (Pec Deck o contractor)".
